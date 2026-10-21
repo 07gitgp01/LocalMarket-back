@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.auth import Principal, get_principal
 from app.core.database import get_session
+from app.core.rate_limit import rate_limit
 from app.core.schemas import Message
 from app.modules.payments.providers import PROVIDERS
 from app.modules.payments.schemas import PaymentConfirm, PaymentInitiate, PaymentMethodOut, PaymentOut, WebhookIn
@@ -21,12 +22,22 @@ async def list_methods():
     return [PaymentMethodOut.model_validate(p.info.__dict__) for p in PROVIDERS.values()]
 
 
-@router.post("", response_model=PaymentOut, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "",
+    response_model=PaymentOut,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit("payment-initiate", 10, 600))],
+)
 async def initiate_payment(data: PaymentInitiate, principal: CurrentUser, session: Session):
     return await PaymentService(session).initiate(data, principal)
 
 
-@router.post("/{payment_id}/confirm", response_model=PaymentOut)
+# Limite stricte : empêche de deviner un OTP par force brute.
+@router.post(
+    "/{payment_id}/confirm",
+    response_model=PaymentOut,
+    dependencies=[Depends(rate_limit("payment-confirm", 5, 600))],
+)
 async def confirm_payment(payment_id: int, data: PaymentConfirm, principal: CurrentUser, session: Session):
     return await PaymentService(session).confirm(payment_id, data.otp, principal)
 

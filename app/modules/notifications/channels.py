@@ -6,6 +6,7 @@ implémentant le même protocole ; idéalement exécuté par un worker de file.
 
 from typing import Protocol
 
+from app.core.config import settings
 from app.core.logging import get_logger
 
 logger = get_logger("notifications.channels")
@@ -17,7 +18,9 @@ class Channel(Protocol):
 
 class LogEmailChannel:
     async def send(self, to: str, subject: str, body: str) -> None:
-        logger.info("email.sent", to=to, subject=subject)
+        # Hors production, le corps est journalisé (ex. lien de réinitialisation en dev).
+        extra = {} if settings.is_production else {"body": body}
+        logger.info("email.sent", to=to, subject=subject, **extra)
 
 
 class LogSmsChannel:

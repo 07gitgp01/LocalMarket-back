@@ -15,6 +15,7 @@ os.environ["REDIS_URL"] = ""
 os.environ["LOG_JSON"] = "false"
 os.environ["LOG_LEVEL"] = "WARNING"
 os.environ["PAYMENT_MODE"] = "sandbox"
+os.environ["RATE_LIMIT_ENABLED"] = "false"
 
 import pytest  # noqa: E402
 import pytest_asyncio  # noqa: E402

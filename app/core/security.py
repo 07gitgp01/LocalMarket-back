@@ -13,7 +13,13 @@ from app.core.exceptions import UnauthorizedError
 
 _hasher = PasswordHasher()
 
-TokenType = Literal["access", "refresh"]
+TokenType = Literal["access", "refresh", "reset"]
+
+_LIFETIMES = {
+    "access": lambda: timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES),
+    "refresh": lambda: timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS),
+    "reset": lambda: timedelta(minutes=settings.PASSWORD_RESET_EXPIRE_MINUTES),
+}
 
 
 def hash_password(password: str) -> str:
@@ -27,20 +33,18 @@ def verify_password(password: str, hashed: str) -> bool:
         return False
 
 
-def create_token(subject: int, token_type: TokenType, claims: dict[str, Any] | None = None) -> str:
+def create_token(
+    subject: int, token_type: TokenType, claims: dict[str, Any] | None = None, *, jti: str | None = None
+) -> str:
+    """Le type est vérifié au décodage : un jeton de reset ou de refresh n'ouvre jamais l'API."""
     now = datetime.now(UTC)
-    lifetime = (
-        timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
-        if token_type == "access"
-        else timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
-    )
     payload = {
+        **(claims or {}),
         "sub": str(subject),
         "type": token_type,
         "iat": now,
-        "exp": now + lifetime,
-        "jti": uuid.uuid4().hex,
-        **(claims or {}),
+        "exp": now + _LIFETIMES[token_type](),
+        "jti": jti or uuid.uuid4().hex,
     }
     return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
 

@@ -45,10 +45,13 @@ async def on_user_registered(event: DomainEvent, session: AsyncSession) -> None:
 
 
 async def on_password_reset(event: DomainEvent, session: AsyncSession) -> None:
+    p = event.payload
     await email_channel.send(
-        event.payload["email"],
-        "Réinitialisation du mot de passe",
-        "Utilisez le lien reçu pour définir un nouveau mot de passe.",
+        p["email"],
+        "Réinitialisation de votre mot de passe",
+        f"Bonjour {p['first_name']},\n\nPour choisir un nouveau mot de passe, ouvrez ce lien "
+        f"(valable 30 minutes) :\n{p['reset_url']}\n\nSi vous n'êtes pas à l'origine de cette demande, "
+        "ignorez ce message.",
     )
 
 

@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     REFRESH_TOKEN_EXPIRE_DAYS: int = 14
+    PASSWORD_RESET_EXPIRE_MINUTES: int = 30
+    # URL publique du front (liens dans les e-mails)
+    FRONTEND_URL: str = "http://localhost:8080"
     # Liste séparée par des virgules (NoDecode : pas d'interprétation JSON implicite).
     CORS_ORIGINS: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["http://localhost:4200"])
 
@@ -37,6 +40,9 @@ class Settings(BaseSettings):
     # Vide => cache mémoire local (dev / tests). En prod : redis://redis:6379/0
     REDIS_URL: str = ""
     CACHE_DEFAULT_TTL: int = 300
+
+    # --- Limitation de débit (anti brute-force) ------------------------------
+    RATE_LIMIT_ENABLED: bool = True
 
     # --- Logs ----------------------------------------------------------------
     LOG_LEVEL: str = "INFO"

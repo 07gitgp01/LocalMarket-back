@@ -20,6 +20,7 @@ class CacheBackend(Protocol):
     async def get(self, key: str) -> str | None: ...
     async def set(self, key: str, value: str, ttl: int) -> None: ...
     async def incr(self, key: str) -> int: ...
+    async def hit(self, key: str, window: int) -> int: ...
     async def close(self) -> None: ...
 
 
@@ -48,6 +49,17 @@ class MemoryBackend:
         self._data[key] = (0, str(current))
         return current
 
+    async def hit(self, key: str, window: int) -> int:
+        """Incrémente un compteur qui expire `window` secondes après le premier coup."""
+        item = self._data.get(key)
+        now = time.monotonic()
+        if item is None or (item[0] and item[0] < now):
+            self._data[key] = (now + window, "1")
+            return 1
+        count = int(item[1]) + 1
+        self._data[key] = (item[0], str(count))
+        return count
+
     async def close(self) -> None:
         self._data.clear()
 
@@ -66,6 +78,13 @@ class RedisBackend:
 
     async def incr(self, key: str) -> int:
         return int(await self._redis.incr(key))
+
+    async def hit(self, key: str, window: int) -> int:
+        async with self._redis.pipeline(transaction=True) as pipe:
+            pipe.incr(key)
+            pipe.expire(key, window, nx=True)
+            count, _ = await pipe.execute()
+        return int(count)
 
     async def close(self) -> None:
         await self._redis.aclose()

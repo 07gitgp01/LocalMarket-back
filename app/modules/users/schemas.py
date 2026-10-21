@@ -105,6 +105,11 @@ class ForgotPasswordIn(CamelModel):
     email: EmailStr
 
 
+class ResetPasswordIn(CamelModel):
+    token: str = Field(..., min_length=20)
+    new_password: str = Field(..., min_length=8, max_length=128)
+
+
 class ChangePasswordIn(CamelModel):
     current_password: str
     new_password: str = Field(..., min_length=8, max_length=128)

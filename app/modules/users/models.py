@@ -48,3 +48,23 @@ class Address(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, server_default=func.now())
 
     user: Mapped[User] = relationship(back_populates="addresses")
+
+
+class RefreshToken(Base):
+    """Refresh token émis (rotation à chaque usage).
+
+    Chaque connexion ouvre une *famille* ; chaque refresh révoque le jeton
+    présenté et en émet un nouveau dans la même famille. Si un jeton déjà
+    révoqué est rejoué (vol probable), toute la famille est révoquée.
+    """
+
+    __tablename__ = "refresh_tokens"
+
+    id: Mapped[int] = mapped_column(IdType, primary_key=True)
+    jti: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    family: Mapped[str] = mapped_column(String(64), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    user_agent: Mapped[str | None] = mapped_column(String(300))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, server_default=func.now())

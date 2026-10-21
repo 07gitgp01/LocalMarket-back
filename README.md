@@ -124,6 +124,16 @@ Ces règles sont vérifiées par les tests.
 - **Logs :** JSON en production. Chaque requête est journalisée avec `request_id`, méthode, chemin, statut et durée, et l'identifiant est renvoyé dans l'en-tête `X-Request-ID`.
 - **Recherche :** index trigrammes `pg_trgm` (migration `0002`) sur les noms et descriptions.
 
+## Observabilité
+
+- **Logs** : format JSON structuré, avec `request_id` dans chaque ligne et dans l'en-tête `X-Request-ID`.
+- **Métriques Prometheus** sur `GET /metrics`. Nginx ne relaie pas cette route : elle se scrape depuis le réseau interne.
+  - `lm_http_requests_total{method,route,status}` : nombre de requêtes ;
+  - `lm_http_request_duration_seconds` : durée des requêtes ;
+  - `lm_domain_events_total` : événements de domaine publiés ;
+  - `lm_event_handler_failures_total` : échecs des abonnés aux événements.
+- **Santé** : `GET /health` indique l'état de la base et l'uptime. Docker l'utilise comme healthcheck.
+
 ## Paiements mobile money
 
 Chaque opérateur est un adaptateur indépendant (`app/modules/payments/providers/`) qui respecte le même contrat (`base.py`). Le service de paiement ne connaît que ce contrat.

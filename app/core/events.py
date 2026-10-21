@@ -19,6 +19,7 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import get_logger
+from app.core.metrics import DOMAIN_EVENTS, EVENT_HANDLER_FAILURES
 
 logger = get_logger(__name__)
 
@@ -53,6 +54,7 @@ class EventBus:
         """À appeler *après* le commit de la transaction émettrice."""
         event = DomainEvent(name=name, payload=payload)
         logger.info("event.published", event_name=name)
+        DOMAIN_EVENTS.labels(name).inc()
         if self._session_factory is None:
             return
         for handler in self._handlers.get(name, []):
@@ -61,6 +63,7 @@ class EventBus:
                     await handler(event, session)
                     await session.commit()
             except Exception:
+                EVENT_HANDLER_FAILURES.labels(name).inc()
                 logger.exception("event.handler_failed", event_name=name, handler=handler.__qualname__)
 
 

@@ -14,6 +14,7 @@ from app.core.database import SessionLocal, engine
 from app.core.events import bus
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import RequestContextMiddleware, get_logger, setup_logging
+from app.core.metrics import MetricsMiddleware, metrics_response
 from app.modules.payments.reconciler import reconciler_lifespan
 from app.modules.registry import ROUTERS, import_models, register_event_handlers
 
@@ -65,6 +66,7 @@ def create_app() -> FastAPI:
         expose_headers=["X-Request-ID"],
     )
     app.add_middleware(RequestContextMiddleware)
+    app.add_middleware(MetricsMiddleware)
     register_exception_handlers(app)
 
     for router in ROUTERS:
@@ -74,6 +76,10 @@ def create_app() -> FastAPI:
         # En production, préférer S3 + CDN ; nginx relaie /media vers l'API.
         Path(settings.MEDIA_ROOT).mkdir(parents=True, exist_ok=True)
         app.mount(settings.MEDIA_URL, StaticFiles(directory=settings.MEDIA_ROOT), name="media")
+
+    @app.get("/metrics", include_in_schema=False)
+    async def metrics():
+        return metrics_response()
 
     @app.get("/health", tags=["health"])
     @app.get(f"{settings.API_V1_PREFIX}/health", tags=["health"], include_in_schema=False)

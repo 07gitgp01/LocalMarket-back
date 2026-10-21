@@ -35,3 +35,15 @@ def test_cors_origins_accept_comma_separated_env(monkeypatch):
     assert Settings().CORS_ORIGINS == ["http://a.bf", "http://b.bf"]
     monkeypatch.setenv("CORS_ORIGINS", '["http://c.bf"]')
     assert Settings().CORS_ORIGINS == ["http://c.bf"]
+
+
+async def test_metrics_endpoint_counts_requests_by_route(client):
+    await client.get("/products/123456")
+    from httpx import ASGITransport, AsyncClient
+
+    from app.main import app
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as root:
+        body = (await root.get("/metrics")).text
+    assert 'lm_http_requests_total{method="GET",route="/api/v1/products/{product_id}",status="404"}' in body
+    assert "lm_http_request_duration_seconds_bucket" in body

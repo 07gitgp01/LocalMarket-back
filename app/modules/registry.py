@@ -12,6 +12,7 @@ from app.modules.cart import router as cart
 from app.modules.catalog import handlers as catalog_handlers
 from app.modules.catalog import router as catalog
 from app.modules.geo import router as geo
+from app.modules.media import router as media
 from app.modules.notifications import handlers as notification_handlers
 from app.modules.notifications import router as notifications
 from app.modules.orders import handlers as order_handlers
@@ -37,6 +38,7 @@ ROUTERS: list[APIRouter] = [
     payments.router,
     notifications.router,
     analytics.router,
+    media.router,
 ]
 
 _registered = False
@@ -63,6 +65,7 @@ def import_models() -> None:
     from app.modules.cart import models as _cart  # noqa: F401
     from app.modules.catalog import models as _catalog  # noqa: F401
     from app.modules.geo import models as _geo  # noqa: F401
+    from app.modules.media import models as _media  # noqa: F401
     from app.modules.notifications import models as _notifications  # noqa: F401
     from app.modules.orders import models as _orders  # noqa: F401
     from app.modules.payments import models as _payments  # noqa: F401

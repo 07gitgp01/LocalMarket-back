@@ -67,6 +67,20 @@ class Settings(BaseSettings):
     PAYMENT_RECONCILE_INTERVAL_SECONDS: int = 0
     PAYMENT_PENDING_TIMEOUT_MINUTES: int = 30
 
+    # --- Médias -------------------------------------------------------------------
+    # "local" : fichiers servis par l'API sous MEDIA_URL ; "s3" : bucket S3/MinIO/R2
+    MEDIA_STORAGE: Literal["local", "s3"] = "local"
+    MEDIA_ROOT: str = "media"
+    MEDIA_URL: str = "/media"
+    MEDIA_MAX_UPLOAD_MB: int = 8
+    MEDIA_MAX_DIMENSION: int = 1600
+    S3_BUCKET: str = ""
+    S3_REGION: str = "auto"
+    S3_ENDPOINT_URL: str = ""  # vide = AWS ; sinon MinIO / Cloudflare R2 / Backblaze
+    S3_ACCESS_KEY_ID: str = ""
+    S3_SECRET_ACCESS_KEY: str = ""
+    S3_PUBLIC_BASE_URL: str = ""  # CDN ou URL publique du bucket
+
     # --- Métier --------------------------------------------------------------
     DEFAULT_SHIPPING_FEE: int = 1000
     EXPRESS_SHIPPING_SURCHARGE: int = 1500

@@ -1,9 +1,11 @@
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from app.core.cache import cache
@@ -67,6 +69,11 @@ def create_app() -> FastAPI:
 
     for router in ROUTERS:
         app.include_router(router, prefix=settings.API_V1_PREFIX)
+
+    if settings.MEDIA_STORAGE == "local":
+        # En production, préférer S3 + CDN ; nginx relaie /media vers l'API.
+        Path(settings.MEDIA_ROOT).mkdir(parents=True, exist_ok=True)
+        app.mount(settings.MEDIA_URL, StaticFiles(directory=settings.MEDIA_ROOT), name="media")
 
     @app.get("/health", tags=["health"])
     @app.get(f"{settings.API_V1_PREFIX}/health", tags=["health"], include_in_schema=False)

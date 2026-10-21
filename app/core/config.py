@@ -1,10 +1,11 @@
 """Configuration centralisée, chargée depuis l'environnement (.env en dev)."""
 
+import json
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 _DEV_SECRET = "dev-insecure-secret-change-me"
 
@@ -29,7 +30,8 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     REFRESH_TOKEN_EXPIRE_DAYS: int = 14
-    CORS_ORIGINS: list[str] = Field(default_factory=lambda: ["http://localhost:4200"])
+    # Liste séparée par des virgules (NoDecode : pas d'interprétation JSON implicite).
+    CORS_ORIGINS: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["http://localhost:4200"])
 
     # --- Cache ---------------------------------------------------------------
     # Vide => cache mémoire local (dev / tests). En prod : redis://redis:6379/0
@@ -62,7 +64,9 @@ class Settings(BaseSettings):
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
     def _split_origins(cls, value: object) -> object:
-        if isinstance(value, str) and not value.startswith("["):
+        if isinstance(value, str):
+            if value.strip().startswith("["):
+                return json.loads(value)
             return [o.strip() for o in value.split(",") if o.strip()]
         return value
 

@@ -125,9 +125,13 @@ class ReviewService:
 
     async def _to_out(self, reviews: list[Review]) -> list[dict]:
         authors = await users_api.get_user_summaries(self.session, {r.user_id for r in reviews})
+        products = await catalog_api.get_snapshots(self.session, {r.product_id for r in reviews})
         out = []
         for r in reviews:
             item = ReviewOut.model_validate(r)
+            product = products.get(r.product_id)
+            if product:
+                item.product_name, item.product_image = product.name, product.image
             author = authors.get(r.user_id)
             if author:
                 # Confidentialité : initiale du nom uniquement.

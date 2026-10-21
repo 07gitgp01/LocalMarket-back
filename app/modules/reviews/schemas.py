@@ -30,3 +30,5 @@ class ReviewOut(CamelModel):
     created_at: datetime
     updated_at: datetime | None
     user: ReviewAuthor | None = None
+    product_name: str | None = None
+    product_image: str | None = None

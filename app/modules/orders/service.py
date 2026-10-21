@@ -180,14 +180,17 @@ class OrderService:
         self, order_id: int, new_status: str, principal: Principal, note: str | None = None
     ) -> dict:
         order = await self.get(order_id)
+        vendor_id: int | None = None
         if not principal.is_admin:
             vendor = await vendors_api.get_vendor_for_user(self.session, principal.id)
             if vendor is None or vendor.id not in order.vendor_ids:
                 raise ForbiddenError("Vous ne pouvez pas modifier cette commande")
             if new_status not in VENDOR_ALLOWED:
                 raise ForbiddenError("Statut réservé à l'administration")
+            vendor_id = vendor.id
         await self._transition(order, new_status, principal.id, note)
-        return await self.to_out(order, with_customer=True)
+        # Un vendeur ne reçoit que ses propres lignes, comme dans /orders/vendor.
+        return await self.to_out(order, vendor_id=vendor_id, with_customer=True)
 
     async def cancel(self, order_id: int, principal: Principal, reason: str | None) -> dict:
         order = await self.get(order_id)

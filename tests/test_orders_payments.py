@@ -119,6 +119,7 @@ async def test_status_machine_and_permissions(client, world):
     for status in ("confirmed", "processing", "shipped", "delivered"):
         r = await client.patch(f"/orders/{oid}/status", headers=seller, json={"status": status})
         assert r.status_code == 200, r.text
+        assert r.json()["vendorSubtotal"] == 2000
     final = (await client.get(f"/orders/{oid}", headers=customer)).json()
     assert final["status"] == "delivered" and final["deliveryDate"]
     # Paiement à la livraison : encaissé à la remise du colis
@@ -233,6 +234,7 @@ async def test_reviews_verified_purchase_and_rating(client, world):
     )
     assert r1.status_code == 201 and r1.json()["verified"] is True
     assert r1.json()["user"]["lastName"] == "K."
+    assert r1.json()["productName"] == "Mil rouge"
     r2 = await client.post(
         f"/products/{world['mil'].id}/reviews", headers=other, json={"rating": 2, "comment": "Bof bof"}
     )

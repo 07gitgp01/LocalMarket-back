@@ -26,3 +26,12 @@ async def test_errors_have_uniform_shape(client):
     assert r.status_code == 404
     assert set(r.json()) == {"code", "message", "details", "requestId"}
     assert (await client.get("/does-not-exist")).json()["code"] == "http_error"
+
+
+def test_cors_origins_accept_comma_separated_env(monkeypatch):
+    from app.core.config import Settings
+
+    monkeypatch.setenv("CORS_ORIGINS", "http://a.bf, http://b.bf")
+    assert Settings().CORS_ORIGINS == ["http://a.bf", "http://b.bf"]
+    monkeypatch.setenv("CORS_ORIGINS", '["http://c.bf"]')
+    assert Settings().CORS_ORIGINS == ["http://c.bf"]

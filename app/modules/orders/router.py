@@ -1,0 +1,85 @@
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Query, status
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.auth import Principal, get_principal, require_vendor
+from app.core.config import settings
+from app.core.database import get_session
+from app.core.exceptions import NotFoundError
+from app.core.schemas import Page, PageParams
+from app.modules.orders.schemas import CancelIn, OrderCreate, OrderOut, ShippingQuoteIn, ShippingQuoteOut, StatusUpdate
+from app.modules.orders.service import DELIVERY_DAYS, OrderService, compute_shipping
+from app.modules.vendors import api as vendors_api
+
+Session = Annotated[AsyncSession, Depends(get_session)]
+CurrentUser = Annotated[Principal, Depends(get_principal)]
+
+router = APIRouter(prefix="/orders", tags=["orders"])
+
+
+@router.post("/shipping-quote", response_model=ShippingQuoteOut)
+async def shipping_quote(data: ShippingQuoteIn, session: Session):
+    cost = await compute_shipping(session, data.subtotal, data.region, data.delivery_method)
+    return ShippingQuoteOut(
+        shipping_cost=cost,
+        free_shipping_threshold=settings.FREE_SHIPPING_THRESHOLD,
+        estimated_days=DELIVERY_DAYS[data.delivery_method],
+    )
+
+
+@router.post("", response_model=OrderOut, status_code=status.HTTP_201_CREATED)
+async def place_order(data: OrderCreate, principal: CurrentUser, session: Session):
+    return await OrderService(session).place(data, principal)
+
+
+@router.get("", response_model=Page[OrderOut])
+async def list_orders(
+    principal: CurrentUser,
+    session: Session,
+    params: Annotated[PageParams, Depends()],
+    status_: Annotated[str | None, Query(alias="status")] = None,
+    q: str | None = None,
+    user_id: Annotated[int | None, Query(alias="userId")] = None,
+):
+    """Client : ses commandes. Admin : toutes (filtrables par userId)."""
+    scope_user = user_id if principal.is_admin else principal.id
+    items, total = await OrderService(session).list(
+        params, user_id=scope_user, status=status_, q=q, with_customer=principal.is_admin
+    )
+    return Page.build(items, total, params)
+
+
+@router.get("/vendor", response_model=Page[OrderOut])
+async def vendor_orders(
+    principal: Annotated[Principal, Depends(require_vendor)],
+    session: Session,
+    params: Annotated[PageParams, Depends()],
+    status_: Annotated[str | None, Query(alias="status")] = None,
+    q: str | None = None,
+):
+    """Commandes contenant au moins un article de la boutique du vendeur connecté."""
+    vendor = await vendors_api.get_vendor_for_user(session, principal.id)
+    if vendor is None:
+        raise NotFoundError("Aucune boutique associée à ce compte", code="vendor_not_found")
+    items, total = await OrderService(session).list(
+        params, vendor_id=vendor.id, status=status_, q=q, with_customer=True
+    )
+    return Page.build(items, total, params)
+
+
+@router.get("/{order_id}", response_model=OrderOut)
+async def get_order(order_id: int, principal: CurrentUser, session: Session):
+    return await OrderService(session).get_for(order_id, principal)
+
+
+@router.patch("/{order_id}/status", response_model=OrderOut)
+async def update_order_status(
+    order_id: int, data: StatusUpdate, principal: Annotated[Principal, Depends(require_vendor)], session: Session
+):
+    return await OrderService(session).change_status(order_id, data.status, principal, data.note)
+
+
+@router.post("/{order_id}/cancel", response_model=OrderOut)
+async def cancel_order(order_id: int, data: CancelIn, principal: CurrentUser, session: Session):
+    return await OrderService(session).cancel(order_id, principal, data.reason)

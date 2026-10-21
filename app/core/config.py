@@ -1,0 +1,90 @@
+"""Configuration centralisée, chargée depuis l'environnement (.env en dev)."""
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import Field, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_DEV_SECRET = "dev-insecure-secret-change-me"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    # --- Application ---------------------------------------------------------
+    APP_NAME: str = "LocalMarket API"
+    VERSION: str = "1.0.0"
+    ENVIRONMENT: Literal["development", "test", "staging", "production"] = "development"
+    API_V1_PREFIX: str = "/api/v1"
+
+    # --- Base de données -----------------------------------------------------
+    DATABASE_URL: str = "postgresql+asyncpg://localmarket:localmarket@localhost:5432/localmarket"
+    DB_POOL_SIZE: int = 10
+    DB_MAX_OVERFLOW: int = 20
+    DB_ECHO: bool = False
+
+    # --- Sécurité ------------------------------------------------------------
+    JWT_SECRET: str = _DEV_SECRET
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 14
+    CORS_ORIGINS: list[str] = Field(default_factory=lambda: ["http://localhost:4200"])
+
+    # --- Cache ---------------------------------------------------------------
+    # Vide => cache mémoire local (dev / tests). En prod : redis://redis:6379/0
+    REDIS_URL: str = ""
+    CACHE_DEFAULT_TTL: int = 300
+
+    # --- Logs ----------------------------------------------------------------
+    LOG_LEVEL: str = "INFO"
+    LOG_JSON: bool = True
+
+    # --- Paiements -----------------------------------------------------------
+    # "sandbox" simule les opérateurs ; "live" appelle les vraies API.
+    PAYMENT_MODE: Literal["sandbox", "live"] = "sandbox"
+    PAYMENT_WEBHOOK_SECRET: str = "dev-webhook-secret"
+    PAYMENT_SANDBOX_OTP: str = "123456"
+    ORANGE_MONEY_API_URL: str = ""
+    ORANGE_MONEY_MERCHANT_ID: str = ""
+    ORANGE_MONEY_API_KEY: str = ""
+    MOOV_MONEY_API_URL: str = ""
+    MOOV_MONEY_MERCHANT_ID: str = ""
+    MOOV_MONEY_API_KEY: str = ""
+    WAVE_API_URL: str = ""
+    WAVE_API_KEY: str = ""
+
+    # --- Métier --------------------------------------------------------------
+    DEFAULT_SHIPPING_FEE: int = 1000
+    EXPRESS_SHIPPING_SURCHARGE: int = 1500
+    FREE_SHIPPING_THRESHOLD: int = 50000
+
+    @field_validator("CORS_ORIGINS", mode="before")
+    @classmethod
+    def _split_origins(cls, value: object) -> object:
+        if isinstance(value, str) and not value.startswith("["):
+            return [o.strip() for o in value.split(",") if o.strip()]
+        return value
+
+    @property
+    def is_production(self) -> bool:
+        return self.ENVIRONMENT == "production"
+
+    def unsafe_production_defaults(self) -> list[str]:
+        """Liste les secrets restés à leur valeur de dev alors qu'on est en prod."""
+        if not self.is_production:
+            return []
+        unsafe = []
+        if self.JWT_SECRET == _DEV_SECRET:
+            unsafe.append("JWT_SECRET")
+        if self.PAYMENT_WEBHOOK_SECRET == "dev-webhook-secret":
+            unsafe.append("PAYMENT_WEBHOOK_SECRET")
+        return unsafe
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings = get_settings()

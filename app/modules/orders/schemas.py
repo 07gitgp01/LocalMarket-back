@@ -1,0 +1,102 @@
+from datetime import datetime
+from typing import Literal
+
+from pydantic import Field
+
+from app.core.schemas import CamelModel
+
+OrderStatus = Literal["pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"]
+PaymentMethod = Literal["orange_money", "moov_money", "wave", "cash_on_delivery", "card"]
+DeliveryMethod = Literal["standard", "express", "pickup"]
+
+
+class ShippingAddress(CamelModel):
+    full_name: str = Field(..., min_length=2, max_length=200)
+    phone: str = Field(..., pattern=r"^\+?[0-9 ]{8,20}$")
+    street: str = Field(..., min_length=2, max_length=255)
+    city: str = Field(..., min_length=2, max_length=100)
+    region: str = Field(..., min_length=2, max_length=100)
+    postal_code: str = Field("", max_length=30)
+    country: str = Field("Burkina Faso", max_length=60)
+    instructions: str | None = Field(None, max_length=500)
+
+
+class OrderItemIn(CamelModel):
+    product_id: int
+    quantity: int = Field(..., ge=1, le=10_000)
+
+
+class OrderCreate(CamelModel):
+    items: list[OrderItemIn] = Field(..., min_length=1, max_length=100)
+    shipping_address: ShippingAddress
+    payment_method: PaymentMethod
+    delivery_method: DeliveryMethod = "standard"
+    notes: str | None = Field(None, max_length=1000)
+
+
+class StatusUpdate(CamelModel):
+    status: OrderStatus
+    note: str | None = Field(None, max_length=500)
+
+
+class CancelIn(CamelModel):
+    reason: str | None = Field(None, max_length=500)
+
+
+class OrderItemOut(CamelModel):
+    id: int
+    product_id: int
+    vendor_id: int
+    name: str
+    product_name: str
+    unit: str
+    image: str | None
+    price: int
+    quantity: int
+    total: int
+
+
+class StatusHistoryOut(CamelModel):
+    status: str
+    note: str | None
+    created_at: datetime
+
+
+class OrderOut(CamelModel):
+    id: int
+    order_number: str
+    user_id: int
+    status: OrderStatus
+    payment_method: str
+    payment_status: str
+    transaction_id: str | None
+    delivery_method: str
+    subtotal: int
+    shipping_cost: int
+    tax: int
+    discount: int
+    total: int
+    shipping_address: dict
+    notes: str | None
+    estimated_delivery_date: datetime | None
+    delivery_date: datetime | None
+    cancelled_at: datetime | None
+    cancel_reason: str | None
+    items: list[OrderItemOut]
+    history: list[StatusHistoryOut]
+    created_at: datetime
+    updated_at: datetime | None
+    customer: dict | None = None
+    vendor_subtotal: int | None = None
+
+
+class ShippingQuoteIn(CamelModel):
+    subtotal: int = Field(..., ge=0)
+    region: str | None = None
+    delivery_method: DeliveryMethod = "standard"
+
+
+class ShippingQuoteOut(CamelModel):
+    shipping_cost: int
+    free_shipping_threshold: int
+    estimated_days: int

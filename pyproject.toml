@@ -1,0 +1,22 @@
+[project]
+name = "localmarket-api"
+version = "1.0.0"
+description = "API de la marketplace LocalMarket (FastAPI, monolithe modulaire)"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["B008", "S101", "S105", "S106", "S311"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402", "E501", "S"]
+"scripts/*" = ["S608"]
+"alembic/*" = ["S608"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["alembic"]

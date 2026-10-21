@@ -1,0 +1,182 @@
+# LocalMarket API
+
+API de la marketplace **LocalMarket**, qui met en relation les producteurs locaux du Burkina Faso et leurs clients. Stack : **FastAPI**, **PostgreSQL** et **Redis**, organisés en **monolithe modulaire**.
+
+- Documentation interactive : `http://localhost:8000/api/v1/docs`
+- Toutes les routes sont versionnées sous `/api/v1`.
+
+## Démarrage rapide
+
+### Avec Docker (recommandé)
+
+Cette commande lance l'API, PostgreSQL et Redis :
+
+```bash
+docker compose up --build
+```
+
+Au premier démarrage, l'API joue les migrations puis charge les données de démonstration.
+
+Comptes de démo (mot de passe `Password123!`) :
+
+| Rôle | E-mail |
+|---|---|
+| Admin | `admin@localmarket.bf` |
+| Vendeur | `user5@localmarket.bf` (boutique « Coopérative Wend Panga »), `user6@…`, `user10@…` |
+| Client | `user2@localmarket.bf`, `user3@localmarket.bf`, `user4@localmarket.bf` |
+
+Pour la stack complète avec le front, voir le README de `LocalMarket-front`.
+
+### En local, sans Docker
+
+Prérequis : Python 3.12 ou plus et un PostgreSQL accessible.
+
+```bash
+python -m venv .venv && .venv/Scripts/activate      # Windows (sous Linux : source .venv/bin/activate)
+pip install -r requirements-dev.txt
+cp .env.example .env                                 # puis adapter DATABASE_URL
+alembic upgrade head
+python -m scripts.seed                               # données de démo (facultatif)
+uvicorn app.main:app --reload
+```
+
+## Tests et qualité
+
+```bash
+pytest                                                          # SQLite temporaire, aucun service requis
+TEST_DATABASE_URL=postgresql+asyncpg://…/localmarket_test pytest # contre PostgreSQL
+ruff check . && ruff format --check .
+```
+
+La suite couvre :
+
+- l'authentification et les rôles ;
+- l'isolation des données (IDOR) ;
+- le prix calculé côté serveur et la réservation de stock ;
+- la machine à états des commandes ;
+- les parcours Orange Money (OTP), Wave, webhook signé et paiement à la livraison ;
+- les avis vérifiés, le cache, les tableaux de bord ;
+- les **règles d'architecture** : aucun import ni clé étrangère entre modules (`tests/test_architecture.py`).
+
+## Architecture
+
+```
+app/
+├── core/                 # transverse, sans logique métier
+│   ├── config.py         # paramètres (variables d'environnement)
+│   ├── database.py       # moteur async SQLAlchemy, Base, conventions de nommage
+│   ├── auth.py           # Principal (identité décodée du JWT), require_roles
+│   ├── security.py       # Argon2id, JWT access/refresh
+│   ├── cache.py          # Redis ou mémoire, invalidation par namespace versionné
+│   ├── events.py         # bus d'événements de domaine
+│   ├── logging.py        # logs structurés (structlog) + X-Request-ID
+│   ├── exceptions.py     # erreurs métier → {code, message, details, requestId}
+│   └── schemas.py        # CamelModel, pagination Page[T]
+└── modules/
+    ├── users/            # comptes, authentification, adresses
+    ├── vendors/          # boutiques, candidature, modération
+    ├── geo/              # régions, frais de livraison
+    ├── catalog/          # catégories, produits, stock
+    ├── reviews/          # avis, notes agrégées
+    ├── cart/             # panier et favoris
+    ├── orders/           # commandes, machine à états, frais de port
+    ├── payments/         # Orange Money, Moov Money, Wave, paiement à la livraison
+    ├── notifications/    # in-app + canaux e-mail/SMS
+    ├── analytics/        # tableaux de bord (lecture seule)
+    └── registry.py       # assemblage : routeurs, abonnés, modèles
+```
+
+Chaque module contient `models.py`, `schemas.py`, `service.py` et `router.py`, plus deux fichiers publics :
+
+- **`api.py`** : la façade que les autres modules ont le droit d'appeler. Elle renvoie des DTO immuables, jamais des modèles ORM.
+- **`events.py`** : les événements que le module publie (son contrat asynchrone).
+- `handlers.py`, le cas échéant, contient ses réactions aux événements des autres modules.
+
+### Règles de découplage
+
+Ces règles sont vérifiées par les tests.
+
+1. On n'importe d'un autre module que `api` ou `events`.
+2. Il n'y a **pas de clé étrangère SQL entre modules**, seulement des identifiants indexés. Certaines données sont dupliquées volontairement, par exemple `products.vendor_active`, que le module vendors met à jour par événement.
+3. Les effets de bord inter-modules passent par des événements, publiés **après commit**. Par exemple, `payments.payment_succeeded` déclenche :
+   - `orders`, qui marque la commande payée et la confirme ;
+   - `notifications`, qui prévient le client.
+
+   Le module payments ne connaît ni l'un ni l'autre.
+
+### Extraire un module en microservice
+
+1. Réimplémenter son `api.py` comme client HTTP ou gRPC vers le nouveau service.
+2. Remplacer `bus.publish` par l'envoi vers un broker (RabbitMQ, Kafka, Redis Streams), idéalement via une table *outbox*.
+3. Déplacer ses tables vers leur propre base. C'est possible sans migration croisée, puisqu'aucune clé étrangère ne sort du module.
+
+### Transverse
+
+- **Pagination :** `?page=1&size=20` (100 au maximum) → `{items, total, page, size, pages}`.
+- **Cache :**
+  - régions : 1 h ;
+  - catégories : 10 min ;
+  - recherches produits anonymes : 60 s ;
+  - statistiques : 2 à 15 min.
+
+  Le cache est invalidé à chaque écriture du module concerné.
+- **Erreurs :** format unique `{code, message, details, requestId}`. `code` est stable (`stock_error`, `invalid_transition`, `email_taken`…) et le front peut s'y appuyer.
+- **Logs :** JSON en production. Chaque requête est journalisée avec `request_id`, méthode, chemin, statut et durée, et l'identifiant est renvoyé dans l'en-tête `X-Request-ID`.
+- **Recherche :** index trigrammes `pg_trgm` (migration `0002`) sur les noms et descriptions.
+
+## Paiements mobile money
+
+| Moyen | Flux | Mode sandbox |
+|---|---|---|
+| Orange Money | OTP : le client compose `*144*4*6*montant#`, puis saisit le code | OTP valide : `123456` |
+| Moov Money | OTP | OTP valide : `123456` |
+| Wave | Validation dans l'application, puis confirmation | Toujours accepté |
+| Paiement à la livraison | Encaissé automatiquement au passage de la commande à `delivered` | — |
+| Carte | Désactivée (prévue) | — |
+
+En sandbox, un numéro qui se termine par `0000` simule un solde insuffisant.
+
+Webhooks opérateurs :
+
+- route : `POST /api/v1/payments/webhooks/{provider}` ;
+- corps signé en HMAC-SHA256 avec `PAYMENT_WEBHOOK_SECRET`, transmis dans l'en-tête `X-Signature` ;
+- traitement idempotent.
+
+Pour passer en production, on écrit un adaptateur HTTP par opérateur (interface `PaymentProvider` dans `payments/providers.py`) et on positionne `PAYMENT_MODE=live`.
+
+## Commandes : cycle de vie
+
+```
+pending → confirmed → processing → shipped → delivered → refunded
+   └──────────┴────────────┴──→ cancelled  (le stock est restitué)
+```
+
+- **Prix, frais de port, total et numéro de commande** sont calculés côté serveur. Le stock est réservé avec `SELECT … FOR UPDATE`.
+- **Le vendeur** peut faire passer la commande à confirmed, processing, shipped ou delivered, sur ses propres commandes uniquement.
+- **Le client** peut annuler tant que la commande est `pending` ou `confirmed`.
+- **L'admin** a tous les droits.
+
+## Principaux endpoints
+
+| Domaine | Routes |
+|---|---|
+| Auth | `POST /auth/register` · `/login` · `/refresh` · `/forgot-password` · `/change-password` · `GET /auth/me` |
+| Utilisateurs | `PATCH /users/me` · `/users/me/addresses` (CRUD) · admin : `GET/PATCH/DELETE /users[/{id}]` |
+| Vendeurs | `GET /vendors` · `/vendors/{id}` · `/vendors/me` · `POST /vendors` · `PATCH /vendors/{id}` · admin : `/approve` `/reject` `/suspend` `/reactivate` |
+| Catalogue | `GET /categories` · `GET /products` (q, category, minPrice, maxPrice, vendorId, regionId, featured, inStock, sort…) · `/products/{id}` · `/products/mine` · `POST/PATCH/DELETE /products` |
+| Avis | `GET/POST /products/{id}/reviews` · `GET /reviews/me` · `POST /reviews/{id}/helpful` |
+| Panier | `GET /cart` · `POST /cart/items` · `PATCH/DELETE /cart/items/{id}` · `POST /cart/merge` · `GET/POST/DELETE /wishlist` |
+| Commandes | `POST /orders` · `GET /orders` · `GET /orders/vendor` · `GET /orders/{id}` · `PATCH /orders/{id}/status` · `POST /orders/{id}/cancel` · `POST /orders/shipping-quote` |
+| Paiements | `GET /payments/methods` · `POST /payments` · `POST /payments/{id}/confirm` · `GET /payments/order/{orderId}` |
+| Notifications | `GET /notifications` · `/unread-count` · `POST /{id}/read` · `/read-all` |
+| Statistiques | `/stats/public` · `/stats/admin` · `/stats/vendor` · `/stats/regions[/{id}]` |
+| Santé | `GET /health` |
+
+## Feuille de route technique
+
+- **Uploads d'images :** stockage S3 ou Cloudinary avec URL signées. Les produits stockent aujourd'hui des URL.
+- **Notifications :** file de tâches (arq ou Celery) et vrais fournisseurs e-mail/SMS.
+- **Événements :** outbox transactionnelle pour garantir leur livraison.
+- **Sécurité :** rate limiting (connexion, paiement) et révocation des refresh tokens.
+- **Marketplace :** sous-commandes par vendeur et reversements (*payouts*).
+- **International :** devises et pays supplémentaires (`regions.country` est déjà prévu).

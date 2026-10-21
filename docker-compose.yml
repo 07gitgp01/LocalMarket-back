@@ -1,0 +1,41 @@
+# Backend seul (API + PostgreSQL + Redis) — pratique pour développer l'API.
+# Pour la stack complète avec le front, voir LocalMarket-front/docker-compose.yml.
+name: localmarket-back
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: localmarket
+      POSTGRES_PASSWORD: localmarket
+      POSTGRES_DB: localmarket
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U localmarket"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: [.env.example]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://localmarket:localmarket@db:5432/localmarket
+      REDIS_URL: redis://redis:6379/0
+      SEED_DEMO_DATA: "true"
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+volumes:
+  pgdata:

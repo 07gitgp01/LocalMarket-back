@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, Request, status
+from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.auth import Principal, get_principal
@@ -8,8 +8,8 @@ from app.core.database import get_session
 from app.core.rate_limit import rate_limit
 from app.core.schemas import Message
 from app.modules.payments.providers import PROVIDERS
-from app.modules.payments.schemas import PaymentConfirm, PaymentInitiate, PaymentMethodOut, PaymentOut, WebhookIn
-from app.modules.payments.service import PaymentService, verify_signature
+from app.modules.payments.schemas import PaymentConfirm, PaymentInitiate, PaymentMethodOut, PaymentOut
+from app.modules.payments.service import PaymentService
 
 Session = Annotated[AsyncSession, Depends(get_session)]
 CurrentUser = Annotated[Principal, Depends(get_principal)]
@@ -53,15 +53,9 @@ async def get_payment(payment_id: int, principal: CurrentUser, session: Session)
 
 
 @router.post("/webhooks/{provider}", response_model=Message)
-async def payment_webhook(
-    provider: str,
-    request: Request,
-    session: Session,
-    x_signature: Annotated[str | None, Header()] = None,
-):
-    """Callback opérateur. Corps signé HMAC-SHA256 (en-tête X-Signature)."""
+async def payment_webhook(provider: str, request: Request, session: Session):
+    """Callback opérateur : signature native (ex. Wave-Signature) ou HMAC-SHA256 LocalMarket (X-Signature)."""
     body = await request.body()
-    verify_signature(body, x_signature)
-    data = WebhookIn.model_validate_json(body)
-    await PaymentService(session).handle_webhook(data.reference, data.status, data.provider_reference, data.reason)
+    headers = {k.lower(): v for k, v in request.headers.items()}
+    await PaymentService(session).handle_provider_webhook(provider, headers, body)
     return Message(message="ok")

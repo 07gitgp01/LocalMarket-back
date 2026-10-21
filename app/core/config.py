@@ -55,12 +55,17 @@ class Settings(BaseSettings):
     PAYMENT_SANDBOX_OTP: str = "123456"
     ORANGE_MONEY_API_URL: str = ""
     ORANGE_MONEY_MERCHANT_ID: str = ""
-    ORANGE_MONEY_API_KEY: str = ""
+    ORANGE_MONEY_API_KEY: str = ""  # mot de passe API marchand
+    ORANGE_MONEY_API_USERNAME: str = ""
     MOOV_MONEY_API_URL: str = ""
     MOOV_MONEY_MERCHANT_ID: str = ""
     MOOV_MONEY_API_KEY: str = ""
     WAVE_API_URL: str = ""
     WAVE_API_KEY: str = ""
+    WAVE_WEBHOOK_SECRET: str = ""
+    # Réconciliation des paiements en attente (0 = désactivée ; cf. scripts.reconcile_payments)
+    PAYMENT_RECONCILE_INTERVAL_SECONDS: int = 0
+    PAYMENT_PENDING_TIMEOUT_MINUTES: int = 30
 
     # --- Métier --------------------------------------------------------------
     DEFAULT_SHIPPING_FEE: int = 1000

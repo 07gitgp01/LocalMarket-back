@@ -126,23 +126,53 @@ Ces règles sont vérifiées par les tests.
 
 ## Paiements mobile money
 
-| Moyen | Flux | Mode sandbox |
+Chaque opérateur est un adaptateur indépendant (`app/modules/payments/providers/`) qui respecte le même contrat (`base.py`). Le service de paiement ne connaît que ce contrat.
+
+| Moyen | Flux réel | Adaptateur |
 |---|---|---|
-| Orange Money | OTP : le client compose `*144*4*6*montant#`, puis saisit le code | OTP valide : `123456` |
-| Moov Money | OTP | OTP valide : `123456` |
-| Wave | Validation dans l'application, puis confirmation | Toujours accepté |
-| Paiement à la livraison | Encaissé automatiquement au passage de la commande à `delivered` | — |
-| Carte | Désactivée (prévue) | — |
+| Orange Money BF | Le client compose `*144*4*6*montant#`, reçoit un OTP et le saisit. L'API marchande répond immédiatement. | `orange.py` : XML OMPREQ. Les balises sont à valider avec la documentation remise au contrat. |
+| Moov Money | Demande « push » vers le téléphone, validation par code secret, puis consultation du statut. | `moov.py` : contrat REST générique. Chemins et champs sont en constantes à aligner sur la documentation Moov. |
+| Wave | Session Checkout, puis redirection vers l'application Wave, puis webhook signé `Wave-Signature`. | `wave.py` : conforme à l'API Checkout publique. |
+| Paiement à la livraison | Encaissé au passage de la commande à `delivered`. | `sandbox.py` |
+| Carte | Désactivée (prévue). | — |
 
-En sandbox, un numéro qui se termine par `0000` simule un solde insuffisant.
+**Modes de fonctionnement**
 
-Webhooks opérateurs :
+- `PAYMENT_MODE=sandbox` (par défaut) simule les opérateurs :
+  - l'OTP valide est `123456` ;
+  - un numéro qui se termine par `0000` simule un solde insuffisant.
+- `PAYMENT_MODE=live` active un opérateur seulement si **tous** ses identifiants sont renseignés (voir `.env.example`). Sinon, il apparaît « indisponible » dans le front.
 
-- route : `POST /api/v1/payments/webhooks/{provider}` ;
-- corps signé en HMAC-SHA256 avec `PAYMENT_WEBHOOK_SECRET`, transmis dans l'en-tête `X-Signature` ;
-- traitement idempotent.
+**Webhooks**
 
-Pour passer en production, on écrit un adaptateur HTTP par opérateur (interface `PaymentProvider` dans `payments/providers.py`) et on positionne `PAYMENT_MODE=live`.
+- Route : `POST /api/v1/payments/webhooks/{provider}`.
+- Wave utilise sa signature native. Les autres opérateurs utilisent un HMAC-SHA256 dans `X-Signature` (`PAYMENT_WEBHOOK_SECRET`).
+- Le traitement est idempotent.
+
+**Réconciliation**
+
+- Les paiements restés en attente sont réinterrogés auprès de l'opérateur, puis expirés après `PAYMENT_PENDING_TIMEOUT_MINUTES`.
+- Elle tourne en boucle dans l'API (`PAYMENT_RECONCILE_INTERVAL_SECONDS`), ou par cron avec `python -m scripts.reconcile_payments`.
+
+**Mise en production d'un opérateur**
+
+1. Renseigner ses identifiants de test.
+2. Lancer `pytest tests/test_payment_providers.py`. Ces tests utilisent des API simulées : adaptez les fixtures au format réel si la documentation de l'opérateur diffère.
+3. Faire un paiement réel de faible montant, puis passer en `live`.
+
+## Sécurité
+
+- **Sessions** : refresh tokens persistés et renouvelés à chaque usage. Si un jeton déjà révoqué est réutilisé, toute la session est fermée.
+- **Déconnexion** : `POST /auth/logout` pour la session courante, `POST /auth/logout-all` pour tous les appareils.
+- **Mot de passe** : le changer ferme les autres sessions. La réinitialisation passe par un lien à usage unique valable 30 minutes. Hors production, le lien apparaît dans les logs (`email.sent`).
+- **Limitation de débit par IP** (Redis) sur :
+  - connexion : 10 / 5 min ;
+  - inscription : 5 / h ;
+  - réinitialisation du mot de passe ;
+  - initiation de paiement : 10 / 10 min ;
+  - **confirmation OTP : 5 / 10 min**, contre la force brute.
+
+  Le dépassement renvoie une réponse 429 avec l'en-tête `Retry-After`.
 
 ## Commandes : cycle de vie
 

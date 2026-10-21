@@ -12,6 +12,7 @@ from app.core.database import SessionLocal, engine
 from app.core.events import bus
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import RequestContextMiddleware, get_logger, setup_logging
+from app.modules.payments.reconciler import reconciler_lifespan
 from app.modules.registry import ROUTERS, import_models, register_event_handlers
 
 setup_logging()
@@ -31,7 +32,8 @@ async def lifespan(_: FastAPI):
         cache="redis" if settings.REDIS_URL else "memory",
         payment_mode=settings.PAYMENT_MODE,
     )
-    yield
+    async with reconciler_lifespan():
+        yield
     await cache.backend.close()
     await engine.dispose()
     logger.info("shutdown")

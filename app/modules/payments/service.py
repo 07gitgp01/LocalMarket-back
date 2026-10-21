@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import secrets
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,13 +12,16 @@ from app.core.auth import Principal
 from app.core.config import settings
 from app.core.events import bus
 from app.core.exceptions import BusinessRuleError, NotFoundError, UnauthorizedError
+from app.core.logging import get_logger
 from app.modules.orders import api as orders_api
 from app.modules.payments import events
 from app.modules.payments.models import Payment
-from app.modules.payments.providers import ProviderResult, get_provider
-from app.modules.payments.schemas import PaymentInitiate, PaymentOut
+from app.modules.payments.providers import ProviderResult, SupportsStatusCheck, SupportsWebhook, get_provider
+from app.modules.payments.schemas import PaymentInitiate, PaymentOut, WebhookIn
 
 FINAL_STATUSES = {"succeeded", "failed", "refunded", "cancelled"}
+
+logger = get_logger(__name__)
 
 
 def _reference() -> str:
@@ -66,7 +69,11 @@ class PaymentService:
         if payment.status != "awaiting_confirmation":
             raise BusinessRuleError("Ce paiement n'attend pas de confirmation")
         result = await get_provider(payment.method).confirm(
-            reference=payment.reference, provider_reference=payment.provider_reference, otp=otp
+            reference=payment.reference,
+            amount=payment.amount,
+            phone_number=payment.phone_number,
+            provider_reference=payment.provider_reference,
+            otp=otp,
         )
         return await self._apply_result(payment, result)
 
@@ -94,6 +101,50 @@ class PaymentService:
         await self._apply_result(
             payment, ProviderResult(status, provider_reference or payment.provider_reference, failure_reason=reason)
         )
+
+    async def handle_provider_webhook(self, provider_code: str, headers: dict[str, str], body: bytes) -> None:
+        """Webhook d'un opérateur : format natif s'il en a un, sinon format LocalMarket signé HMAC."""
+        provider = get_provider(provider_code)
+        if isinstance(provider, SupportsWebhook):
+            result = provider.parse_webhook(headers, body)
+            await self.handle_webhook(result.reference, result.status, result.provider_reference, result.reason)
+            return
+        verify_signature(body, headers.get("x-signature"))
+        data = WebhookIn.model_validate_json(body)
+        await self.handle_webhook(data.reference, data.status, data.provider_reference, data.reason)
+
+    async def reconcile_pending(self) -> dict[str, int]:
+        """Interroge les opérateurs pour les paiements restés en attente ; expire les trop anciens."""
+        now = datetime.now(UTC)
+        stats = {"checked": 0, "settled": 0, "expired": 0}
+        rows = list(
+            await self.session.scalars(
+                select(Payment).where(Payment.status == "awaiting_confirmation").order_by(Payment.id).limit(200)
+            )
+        )
+        for payment in rows:
+            provider = get_provider(payment.method)
+            created = payment.created_at if payment.created_at.tzinfo else payment.created_at.replace(tzinfo=UTC)
+            if isinstance(provider, SupportsStatusCheck) and payment.provider_reference:
+                stats["checked"] += 1
+                try:
+                    result = await provider.check_status(
+                        reference=payment.reference, provider_reference=payment.provider_reference
+                    )
+                except Exception:
+                    logger.warning("payment.reconcile_failed", payment_id=payment.id, exc_info=True)
+                    continue
+                if result.status in FINAL_STATUSES:
+                    await self._apply_result(payment, result)
+                    stats["settled"] += 1
+                    continue
+            if now - created > timedelta(minutes=settings.PAYMENT_PENDING_TIMEOUT_MINUTES):
+                await self._apply_result(
+                    payment,
+                    ProviderResult("failed", payment.provider_reference, failure_reason="Délai de paiement dépassé"),
+                )
+                stats["expired"] += 1
+        return stats
 
     async def settle_cash_on_delivery(self, order_id: int) -> None:
         """La remise du colis vaut encaissement pour le paiement à la livraison."""

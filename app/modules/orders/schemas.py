@@ -45,6 +45,7 @@ class CancelIn(CamelModel):
 
 class OrderItemOut(CamelModel):
     id: int
+    vendor_order_id: int | None = None
     product_id: int
     vendor_id: int
     name: str
@@ -60,6 +61,26 @@ class StatusHistoryOut(CamelModel):
     status: str
     note: str | None
     created_at: datetime
+
+
+class VendorOrderOut(CamelModel):
+    """Sous-commande d'une boutique."""
+
+    id: int
+    vendor_id: int
+    shop_name: str | None = None
+    number: str
+    status: OrderStatus
+    subtotal: int
+    commission_rate: float
+    commission_amount: int
+    payout_amount: int
+    payout_id: int | None
+    shipped_at: datetime | None
+    delivered_at: datetime | None
+    cancelled_at: datetime | None
+    cancel_reason: str | None
+    history: list[StatusHistoryOut]
 
 
 class OrderOut(CamelModel):
@@ -86,6 +107,8 @@ class OrderOut(CamelModel):
     history: list[StatusHistoryOut]
     created_at: datetime
     updated_at: datetime | None
+    refund_due: int = 0
+    vendor_orders: list[VendorOrderOut] = []
     customer: dict | None = None
     vendor_subtotal: int | None = None
 
@@ -100,3 +123,34 @@ class ShippingQuoteOut(CamelModel):
     shipping_cost: int
     free_shipping_threshold: int
     estimated_days: int
+
+
+# --- Reversements -------------------------------------------------------------
+class EarningsOut(CamelModel):
+    """Solde d'une boutique. Disponible = livré, payé par le client, pas encore reversé."""
+
+    vendor_id: int
+    commission_rate: float
+    pending: int
+    available: int
+    paid_out: int
+    total_commission: int
+    available_orders: int
+
+
+class PayoutIn(CamelModel):
+    vendor_id: int
+    method: str = Field("mobile_money", max_length=30)
+    note: str | None = Field(None, max_length=500)
+
+
+class PayoutOut(CamelModel):
+    id: int
+    reference: str
+    vendor_id: int
+    shop_name: str | None = None
+    amount: int
+    orders_count: int
+    method: str
+    note: str | None
+    created_at: datetime

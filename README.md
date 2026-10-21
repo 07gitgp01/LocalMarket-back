@@ -199,17 +199,37 @@ Le stockage se configure avec `MEDIA_STORAGE` :
 
   Le dépassement renvoie une réponse 429 avec l'en-tête `Retry-After`.
 
-## Commandes : cycle de vie
+## Commandes, sous-commandes et reversements
+
+Une commande client est découpée en **une sous-commande par boutique** (`vendor_orders`). Chaque vendeur prépare, expédie et livre sa part à son rythme.
 
 ```
-pending → confirmed → processing → shipped → delivered → refunded
-   └──────────┴────────────┴──→ cancelled  (le stock est restitué)
+sous-commande : pending → confirmed → processing → shipped → delivered → refunded
+                   └──────────┴────────────┴──→ cancelled  (stock de cette boutique restitué)
+commande client = avancement de la sous-commande active la plus en retard
+                  (annulée si toutes ses parts le sont)
 ```
 
-- **Prix, frais de port, total et numéro de commande** sont calculés côté serveur. Le stock est réservé avec `SELECT … FOR UPDATE`.
-- **Le vendeur** peut faire passer la commande à confirmed, processing, shipped ou delivered, sur ses propres commandes uniquement.
-- **Le client** peut annuler tant que la commande est `pending` ou `confirmed`.
-- **L'admin** a tous les droits.
+**Calculs côté serveur**
+
+- Prix, frais de port, total et numéro sont calculés par le serveur. Le stock est réservé avec `SELECT … FOR UPDATE`.
+- La **commission de la plateforme** (`MARKETPLACE_COMMISSION_RATE`, 8 % par défaut) et le montant à reverser sont figés dans chaque sous-commande au moment de l'achat.
+
+**Droits**
+
+- **Vendeur** : `PATCH /orders/{id}/status` fait avancer *sa* sous-commande uniquement. Il peut l'annuler (rupture de stock, par exemple) tant qu'elle n'est pas expédiée. Si le client avait déjà payé, le montant passe dans `refundDue` et l'admin est alerté.
+- **Client** : peut annuler tant que la commande est `pending` ou `confirmed`. Toutes les parts sont alors annulées.
+- **Admin** : un changement de statut s'applique à toutes les sous-commandes qui le permettent. Il est aussi le seul à pouvoir rembourser.
+
+**Notifications** : dans une commande multi-boutiques, le client est prévenu colis par colis (expédié, livré, annulé).
+
+**Reversements**
+
+- Une sous-commande devient **reversable** quand elle est livrée **et** que la commande est payée. En cas de paiement à la livraison, c'est le cas à la remise du dernier colis.
+- `GET /orders/vendor/earnings` donne au vendeur son solde : en cours, disponible, déjà reversé.
+- `GET /orders/payouts/due` liste à l'admin les boutiques qui ont un solde disponible.
+- `POST /orders/payouts` (admin) crée le reversement. Il regroupe les sous-commandes disponibles et les marque comme payées, ce qui empêche de reverser deux fois la même vente.
+- Le virement mobile money lui-même est effectué par la finance.
 
 ## Principaux endpoints
 
@@ -222,6 +242,7 @@ pending → confirmed → processing → shipped → delivered → refunded
 | Avis | `GET/POST /products/{id}/reviews` · `GET /reviews/me` · `POST /reviews/{id}/helpful` |
 | Panier | `GET /cart` · `POST /cart/items` · `PATCH/DELETE /cart/items/{id}` · `POST /cart/merge` · `GET/POST/DELETE /wishlist` |
 | Commandes | `POST /orders` · `GET /orders` · `GET /orders/vendor` · `GET /orders/{id}` · `PATCH /orders/{id}/status` · `POST /orders/{id}/cancel` · `POST /orders/shipping-quote` |
+| Reversements | `GET /orders/vendor/earnings` · `GET /orders/payouts` · admin : `GET /orders/payouts/due` · `POST /orders/payouts` |
 | Paiements | `GET /payments/methods` · `POST /payments` · `POST /payments/{id}/confirm` · `GET /payments/order/{orderId}` |
 | Notifications | `GET /notifications` · `/unread-count` · `POST /{id}/read` · `/read-all` |
 | Statistiques | `/stats/public` · `/stats/admin` · `/stats/vendor` · `/stats/regions[/{id}]` |
@@ -233,5 +254,5 @@ pending → confirmed → processing → shipped → delivered → refunded
 - **Notifications :** file de tâches (arq ou Celery) et vrais fournisseurs e-mail/SMS.
 - **Événements :** outbox transactionnelle pour garantir leur livraison.
 - **Sécurité :** rate limiting (connexion, paiement) et révocation des refresh tokens.
-- **Marketplace :** sous-commandes par vendeur et reversements (*payouts*).
+- **Reversements :** virement automatique via l'API de décaissement d'un opérateur mobile money, et facturation de la commission.
 - **International :** devises et pays supplémentaires (`regions.country` est déjà prévu).

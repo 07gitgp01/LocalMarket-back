@@ -3,12 +3,23 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.auth import Principal, get_principal, require_vendor
+from app.core.auth import Principal, get_principal, require_admin, require_vendor
 from app.core.config import settings
 from app.core.database import get_session
 from app.core.exceptions import NotFoundError
 from app.core.schemas import Page, PageParams
-from app.modules.orders.schemas import CancelIn, OrderCreate, OrderOut, ShippingQuoteIn, ShippingQuoteOut, StatusUpdate
+from app.modules.orders.payouts import PayoutService
+from app.modules.orders.schemas import (
+    CancelIn,
+    EarningsOut,
+    OrderCreate,
+    OrderOut,
+    PayoutIn,
+    PayoutOut,
+    ShippingQuoteIn,
+    ShippingQuoteOut,
+    StatusUpdate,
+)
 from app.modules.orders.service import DELIVERY_DAYS, OrderService, compute_shipping
 from app.modules.vendors import api as vendors_api
 
@@ -66,6 +77,52 @@ async def vendor_orders(
         params, vendor_id=vendor.id, status=status_, q=q, with_customer=True
     )
     return Page.build(items, total, params)
+
+
+async def _my_vendor_id(session: AsyncSession, principal: Principal) -> int:
+    vendor = await vendors_api.get_vendor_for_user(session, principal.id)
+    if vendor is None:
+        raise NotFoundError("Aucune boutique associée à ce compte", code="vendor_not_found")
+    return vendor.id
+
+
+# --- Soldes et reversements (déclarés avant /{order_id}) ----------------------
+@router.get("/vendor/earnings", response_model=EarningsOut)
+async def my_earnings(principal: Annotated[Principal, Depends(require_vendor)], session: Session):
+    """Solde de la boutique : en cours, disponible au reversement, déjà reversé."""
+    return await PayoutService(session).earnings(await _my_vendor_id(session, principal))
+
+
+@router.get("/payouts", response_model=Page[PayoutOut])
+async def list_payouts(
+    principal: Annotated[Principal, Depends(require_vendor)],
+    session: Session,
+    params: Annotated[PageParams, Depends()],
+    vendor_id: Annotated[int | None, Query(alias="vendorId")] = None,
+):
+    """Admin : tous les reversements (filtrables). Vendeur : les siens."""
+    scope = vendor_id if principal.is_admin else await _my_vendor_id(session, principal)
+    rows, total = await PayoutService(session).list(params, scope)
+    shops = await vendors_api.get_vendor_summaries(session, {p.vendor_id for p in rows})
+    items = [
+        PayoutOut.model_validate(p).model_copy(
+            update={"shop_name": shops[p.vendor_id].shop_name if p.vendor_id in shops else None}
+        )
+        for p in rows
+    ]
+    return Page.build(items, total, params)
+
+
+@router.get("/payouts/due", dependencies=[Depends(require_admin)])
+async def payouts_due(session: Session):
+    """Boutiques ayant un solde disponible au reversement."""
+    return await PayoutService(session).due()
+
+
+@router.post("/payouts", response_model=PayoutOut, status_code=status.HTTP_201_CREATED)
+async def create_payout(data: PayoutIn, principal: Annotated[Principal, Depends(require_admin)], session: Session):
+    """Enregistre un reversement (le virement mobile money est effectué par la finance)."""
+    return await PayoutService(session).create(data.vendor_id, data.method, data.note, principal.id)
 
 
 @router.get("/{order_id}", response_model=OrderOut)

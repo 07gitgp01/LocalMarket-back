@@ -15,6 +15,7 @@ from pathlib import Path
 
 from sqlalchemy import func, select, text
 
+from app.core.config import settings
 from app.core.database import Base, SessionLocal, engine
 from app.core.security import hash_password
 from app.core.text import slugify
@@ -23,6 +24,7 @@ from app.modules.catalog.models import Category, Product
 from app.modules.geo.models import Region
 from app.modules.notifications.models import Notification
 from app.modules.orders.models import Order, OrderItem, OrderStatusHistory
+from app.modules.orders.service import split_into_vendor_orders
 from app.modules.payments.models import Payment
 from app.modules.registry import import_models
 from app.modules.reviews.models import Review
@@ -227,39 +229,43 @@ async def seed(reset: bool) -> None:
                 )
                 if product and o["status"] != "cancelled":
                     product_rows[product["id"]].sold_count += it["quantity"]
-            session.add(
-                Order(
-                    id=o["id"],
-                    order_number=o["orderNumber"],
-                    user_id=o["userId"],
-                    region_id=region_by_name.get(addr.get("region", "").lower()),
-                    status=o["status"],
-                    payment_method=o["paymentMethod"],
-                    payment_status=o["paymentStatus"],
-                    transaction_id=f"SEED-{o['id']:05d}" if o["paymentStatus"] == "paid" else None,
-                    subtotal=int(o["subtotal"]),
-                    shipping_cost=int(o.get("shippingCost", 0)),
-                    tax=int(o.get("tax", 0)),
-                    discount=int(o.get("discount", 0)),
-                    total=int(o["total"]),
-                    shipping_address={
-                        "fullName": f"{addr.get('firstName', '')} {addr.get('lastName', '')}".strip(),
-                        "phone": addr.get("phone", ""),
-                        "street": addr.get("street", ""),
-                        "city": addr.get("city", ""),
-                        "region": addr.get("region", ""),
-                        "postalCode": addr.get("postalCode", ""),
-                        "country": "Burkina Faso",
-                    },
-                    estimated_delivery_date=_dt(o.get("estimatedDeliveryDate")),
-                    delivery_date=_dt(o.get("deliveryDate")),
-                    cancelled_at=_dt(o.get("updatedAt")) if o["status"] == "cancelled" else None,
-                    created_at=created,
-                    updated_at=_dt(o.get("updatedAt")),
-                    items=items,
-                    history=_history(o),
-                )
+            order = Order(
+                id=o["id"],
+                order_number=o["orderNumber"],
+                user_id=o["userId"],
+                region_id=region_by_name.get(addr.get("region", "").lower()),
+                status=o["status"],
+                payment_method=o["paymentMethod"],
+                payment_status=o["paymentStatus"],
+                transaction_id=f"SEED-{o['id']:05d}" if o["paymentStatus"] == "paid" else None,
+                subtotal=int(o["subtotal"]),
+                shipping_cost=int(o.get("shippingCost", 0)),
+                tax=int(o.get("tax", 0)),
+                discount=int(o.get("discount", 0)),
+                total=int(o["total"]),
+                shipping_address={
+                    "fullName": f"{addr.get('firstName', '')} {addr.get('lastName', '')}".strip(),
+                    "phone": addr.get("phone", ""),
+                    "street": addr.get("street", ""),
+                    "city": addr.get("city", ""),
+                    "region": addr.get("region", ""),
+                    "postalCode": addr.get("postalCode", ""),
+                    "country": "Burkina Faso",
+                },
+                estimated_delivery_date=_dt(o.get("estimatedDeliveryDate")),
+                delivery_date=_dt(o.get("deliveryDate")),
+                cancelled_at=_dt(o.get("updatedAt")) if o["status"] == "cancelled" else None,
+                created_at=created,
+                updated_at=_dt(o.get("updatedAt")),
+                items=items,
+                history=_history(o),
             )
+            split_into_vendor_orders(order, settings.MARKETPLACE_COMMISSION_RATE, status=o["status"])
+            for sub in order.vendor_orders:
+                sub.created_at = created
+                sub.delivered_at = order.delivery_date
+                sub.cancelled_at = order.cancelled_at
+            session.add(order)
             if o["paymentStatus"] == "paid":
                 session.add(
                     Payment(

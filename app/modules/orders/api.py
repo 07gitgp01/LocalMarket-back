@@ -6,7 +6,7 @@ from datetime import datetime
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.modules.orders.models import Order, OrderItem
+from app.modules.orders.models import Order, OrderItem, VendorOrder
 
 REVENUE_STATUSES = ("confirmed", "processing", "shipped", "delivered")
 
@@ -41,7 +41,8 @@ async def has_purchased(session: AsyncSession, user_id: int, product_id: int) ->
     found = await session.scalar(
         select(OrderItem.id)
         .join(Order, Order.id == OrderItem.order_id)
-        .where(Order.user_id == user_id, OrderItem.product_id == product_id, Order.status == "delivered")
+        .join(VendorOrder, VendorOrder.id == OrderItem.vendor_order_id)
+        .where(Order.user_id == user_id, OrderItem.product_id == product_id, VendorOrder.status == "delivered")
         .limit(1)
     )
     return found is not None
@@ -63,8 +64,9 @@ async def order_totals(session: AsyncSession, *, region_id: int | None = None) -
 
 async def vendor_totals(session: AsyncSession, vendor_id: int) -> dict:
     lines = (
-        select(OrderItem.order_id, OrderItem.total, OrderItem.quantity, Order.status, Order.user_id)
+        select(OrderItem.order_id, OrderItem.total, OrderItem.quantity, VendorOrder.status, Order.user_id)
         .join(Order, Order.id == OrderItem.order_id)
+        .join(VendorOrder, VendorOrder.id == OrderItem.vendor_order_id)
         .where(OrderItem.vendor_id == vendor_id)
         .subquery()
     )
@@ -100,9 +102,13 @@ async def sales_by_month(session: AsyncSession, since: datetime, *, vendor_id: i
         )
     else:
         rows = await session.execute(
-            select(Order.created_at, OrderItem.total)
-            .join(OrderItem, OrderItem.order_id == Order.id)
-            .where(Order.created_at >= since, Order.status.in_(REVENUE_STATUSES), OrderItem.vendor_id == vendor_id)
+            select(Order.created_at, VendorOrder.subtotal)
+            .join(VendorOrder, VendorOrder.order_id == Order.id)
+            .where(
+                Order.created_at >= since,
+                VendorOrder.status.in_(REVENUE_STATUSES),
+                VendorOrder.vendor_id == vendor_id,
+            )
         )
     buckets: dict[str, dict] = {}
     for created_at, amount in rows.all():
@@ -116,8 +122,8 @@ async def sales_by_month(session: AsyncSession, since: datetime, *, vendor_id: i
 async def top_products(session: AsyncSession, limit: int = 5, *, vendor_id: int | None = None) -> list[dict]:
     stmt = (
         select(OrderItem.product_id, OrderItem.name, func.sum(OrderItem.quantity), func.sum(OrderItem.total))
-        .join(Order, Order.id == OrderItem.order_id)
-        .where(Order.status.in_(REVENUE_STATUSES))
+        .join(VendorOrder, VendorOrder.id == OrderItem.vendor_order_id)
+        .where(VendorOrder.status.in_(REVENUE_STATUSES))
         .group_by(OrderItem.product_id, OrderItem.name)
         .order_by(func.sum(OrderItem.total).desc())
         .limit(limit)
@@ -132,11 +138,11 @@ async def top_products(session: AsyncSession, limit: int = 5, *, vendor_id: int 
 
 async def top_vendors(session: AsyncSession, limit: int = 5, *, region_id: int | None = None) -> list[dict]:
     stmt = (
-        select(OrderItem.vendor_id, func.sum(OrderItem.total), func.count(func.distinct(OrderItem.order_id)))
-        .join(Order, Order.id == OrderItem.order_id)
-        .where(Order.status.in_(REVENUE_STATUSES))
-        .group_by(OrderItem.vendor_id)
-        .order_by(func.sum(OrderItem.total).desc())
+        select(VendorOrder.vendor_id, func.sum(VendorOrder.subtotal), func.count(VendorOrder.id))
+        .join(Order, Order.id == VendorOrder.order_id)
+        .where(VendorOrder.status.in_(REVENUE_STATUSES))
+        .group_by(VendorOrder.vendor_id)
+        .order_by(func.sum(VendorOrder.subtotal).desc())
         .limit(limit)
     )
     if region_id is not None:

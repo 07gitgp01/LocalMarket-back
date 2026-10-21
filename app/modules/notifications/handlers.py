@@ -142,6 +142,57 @@ async def on_order_status_changed(event: DomainEvent, session: AsyncSession) -> 
             )
 
 
+SUB_MESSAGES = {
+    "shipped": ("parcel_shipped", "Colis expédié", "Le colis de {shop} (commande {n}) est en route."),
+    "delivered": ("parcel_delivered", "Colis livré", "Le colis de {shop} (commande {n}) a été livré."),
+    "cancelled": ("parcel_cancelled", "Article(s) annulé(s)", "{shop} a annulé sa partie de la commande {n}."),
+}
+
+
+async def on_vendor_order_status_changed(event: DomainEvent, session: AsyncSession) -> None:
+    """Commande multi-boutiques : le client suit chaque colis ; l'admin est alerté des remboursements partiels."""
+    p = event.payload
+    vendor = await vendors_api.get_vendor(session, p["vendor_id"])
+    shop = vendor.shop_name if vendor else "Une boutique"
+    service = NotificationService(session)
+    template = SUB_MESSAGES.get(p["status"])
+    if template and p["is_partial"] and not p.get("by_customer"):
+        type_, title, message = template
+        service.push(
+            p["user_id"],
+            type_,
+            title,
+            message.format(shop=shop, n=p["order_number"]),
+            link=f"/orders/{p['order_id']}",
+            data={"orderId": p["order_id"]},
+        )
+    if p["status"] == "cancelled" and not p.get("by_customer") and p.get("refund_due"):
+        for admin_id in await users_api.get_admin_ids(session):
+            service.push(
+                admin_id,
+                "refund_due",
+                "Remboursement partiel à effectuer",
+                f"{shop} a annulé sa partie de la commande {p['order_number']} déjà payée : "
+                f"{fcfa(p['amount'])} à rembourser au client.",
+                link="/admin/orders",
+                data={"orderId": p["order_id"]},
+            )
+
+
+async def on_payout_created(event: DomainEvent, session: AsyncSession) -> None:
+    p = event.payload
+    vendor = await vendors_api.get_vendor(session, p["vendor_id"])
+    if vendor:
+        NotificationService(session).push(
+            vendor.user_id,
+            "payout",
+            "Reversement effectué",
+            f"{fcfa(p['amount'])} vous ont été reversés pour {p['orders_count']} commande(s) "
+            f"(réf. {p['reference']}).",
+            link="/vendor-dashboard/earnings",
+        )
+
+
 async def on_payment_succeeded(event: DomainEvent, session: AsyncSession) -> None:
     p = event.payload
     NotificationService(session).push(
@@ -206,6 +257,8 @@ def register() -> None:
         bus.subscribe(name)(on_vendor_decision)
     bus.subscribe(order_events.ORDER_PLACED)(on_order_placed)
     bus.subscribe(order_events.ORDER_STATUS_CHANGED)(on_order_status_changed)
+    bus.subscribe(order_events.VENDOR_ORDER_STATUS_CHANGED)(on_vendor_order_status_changed)
+    bus.subscribe(order_events.PAYOUT_CREATED)(on_payout_created)
     bus.subscribe(payment_events.PAYMENT_SUCCEEDED)(on_payment_succeeded)
     bus.subscribe(payment_events.PAYMENT_FAILED)(on_payment_failed)
     bus.subscribe(catalog_events.LOW_STOCK)(on_low_stock)

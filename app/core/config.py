@@ -81,6 +81,9 @@ class Settings(BaseSettings):
     S3_SECRET_ACCESS_KEY: str = ""
     S3_PUBLIC_BASE_URL: str = ""  # CDN ou URL publique du bucket
 
+    # --- Marketplace ---------------------------------------------------------------
+    MARKETPLACE_COMMISSION_RATE: float = 0.08  # commission plateforme sur le sous-total vendeur
+
     # --- Métier --------------------------------------------------------------
     DEFAULT_SHIPPING_FEE: int = 1000
     EXPRESS_SHIPPING_SURCHARGE: int = 1500

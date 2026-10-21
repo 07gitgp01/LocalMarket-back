@@ -10,7 +10,7 @@ Tous les comptes de démo ont le mot de passe DEMO_PASSWORD (Password123!).
 import argparse
 import asyncio
 import json
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from sqlalchemy import func, select, text
@@ -34,11 +34,18 @@ DEMO_PASSWORD = "Password123!"
 STATUS_FLOW = ["pending", "confirmed", "processing", "shipped", "delivered"]
 
 
-def _dt(value: str | None) -> datetime | None:
-    if not value:
-        return None
+# Décalage appliqué à toutes les dates pour que la démo paraisse « récente » :
+# la commande la plus récente du jeu de données tombe la veille du chargement.
+_SHIFT = timedelta(0)
+
+
+def _parse(value: str) -> datetime:
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    return parsed if parsed.tzinfo else parsed.replace(tzinfo=datetime.now().astimezone().tzinfo)
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+
+
+def _dt(value: str | None) -> datetime | None:
+    return _parse(value) + _SHIFT if value else None
 
 
 def _history(order: dict) -> list[OrderStatusHistory]:
@@ -54,8 +61,11 @@ def _history(order: dict) -> list[OrderStatusHistory]:
 
 
 async def seed(reset: bool) -> None:
+    global _SHIFT
     import_models()
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    latest = max(_parse(o["createdAt"]) for o in data["orders"])
+    _SHIFT = datetime.now(UTC) - timedelta(days=1) - latest
     async with SessionLocal() as session:
         if reset:
             for table in reversed(Base.metadata.sorted_tables):

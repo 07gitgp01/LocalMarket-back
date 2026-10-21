@@ -160,6 +160,21 @@ Chaque opérateur est un adaptateur indépendant (`app/modules/payments/provider
 2. Lancer `pytest tests/test_payment_providers.py`. Ces tests utilisent des API simulées : adaptez les fixtures au format réel si la documentation de l'opérateur diffère.
 3. Faire un paiement réel de faible montant, puis passer en `live`.
 
+## Images
+
+Route : `POST /api/v1/media/images` (multipart, champs `file` et `purpose` : product, logo, banner ou avatar). À chaque envoi, l'image est :
+
+- décodée et vérifiée : les fichiers piégés et les formats autres que JPEG, PNG et WebP sont rejetés ;
+- débarrassée de ses métadonnées EXIF, dont la position GPS ;
+- remise dans le bon sens ;
+- réduite à 1 600 px maximum et convertie en WebP ;
+- accompagnée d'une miniature de 400 px.
+
+Le stockage se configure avec `MEDIA_STORAGE` :
+
+- `local` : un volume Docker servi sous `/media` ;
+- `s3` : tout service compatible S3 (AWS, Cloudflare R2, MinIO…), éventuellement derrière un CDN (`S3_PUBLIC_BASE_URL`).
+
 ## Sécurité
 
 - **Sessions** : refresh tokens persistés et renouvelés à chaque usage. Si un jeton déjà révoqué est réutilisé, toute la session est fermée.

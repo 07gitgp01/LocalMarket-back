@@ -33,9 +33,11 @@ services:
       REDIS_URL: redis://redis:6379/0
       SEED_DEMO_DATA: "true"
     ports: ["8000:8000"]
+    volumes: [media:/app/media]
     depends_on:
       db: { condition: service_healthy }
       redis: { condition: service_healthy }
 
 volumes:
   pgdata:
+  media:

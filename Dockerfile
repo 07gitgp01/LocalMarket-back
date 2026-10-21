@@ -20,7 +20,7 @@ COPY --from=builder /wheels /wheels
 RUN pip install --no-index --find-links=/wheels /wheels/*.whl && rm -rf /wheels
 
 COPY . .
-RUN chmod +x docker-entrypoint.sh \
+RUN chmod +x docker-entrypoint.sh && mkdir -p /app/media \
     && adduser --disabled-password --gecos "" appuser && chown -R appuser:appuser /app
 USER appuser
 

@@ -11,6 +11,9 @@ from app.core.schemas import Page, PageParams
 from app.modules.orders.payouts import PayoutService
 from app.modules.orders.schemas import (
     CancelIn,
+    CashRemittanceIn,
+    CashRemittanceOut,
+    CashToRemitOut,
     EarningsOut,
     OrderCreate,
     OrderOut,
@@ -123,6 +126,18 @@ async def payouts_due(session: Session):
 async def create_payout(data: PayoutIn, principal: Annotated[Principal, Depends(require_admin)], session: Session):
     """Enregistre un reversement (le virement mobile money est effectué par la finance)."""
     return await PayoutService(session).create(data.vendor_id, data.method, data.note, principal.id)
+
+
+@router.get("/cash-remittances/pending", response_model=list[CashToRemitOut], dependencies=[Depends(require_admin)])
+async def cash_to_remit(session: Session):
+    """Espèces encaissées par les livreurs, pas encore rendues à LocalMarket."""
+    return await PayoutService(session).cash_to_remit()
+
+
+@router.post("/cash-remittances", response_model=CashRemittanceOut)
+async def remit_cash(data: CashRemittanceIn, principal: Annotated[Principal, Depends(require_admin)], session: Session):
+    """Remise de caisse : ces colis deviennent reversables aux boutiques."""
+    return await PayoutService(session).remit_cash(data.vendor_order_ids, principal.id)
 
 
 @router.get("/{order_id}", response_model=OrderOut)

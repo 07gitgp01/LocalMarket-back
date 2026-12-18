@@ -14,7 +14,6 @@
         "region": "Centre",
         "postalCode": "01 BP 1234"
       },
-      "avatar": "https://i.pravatar.cc/150?img=1",
       "status": "active",
       "createdAt": "2024-01-01T00:00:00.000Z"
     },
@@ -32,7 +31,6 @@
         "region": "Centre-Ouest",
         "postalCode": "01 BP 9279"
       },
-      "avatar": "https://i.pravatar.cc/150?img=2",
       "status": "active",
       "createdAt": "2025-03-20T13:53:41.849009"
     },
@@ -50,7 +48,6 @@
         "region": "Nord",
         "postalCode": "01 BP 8172"
       },
-      "avatar": "https://i.pravatar.cc/150?img=3",
       "status": "active",
       "createdAt": "2025-10-25T13:53:41.850001"
     },
@@ -68,7 +65,6 @@
         "region": "Hauts-Bassins",
         "postalCode": "01 BP 5588"
       },
-      "avatar": "https://i.pravatar.cc/150?img=4",
       "status": "active",
       "createdAt": "2025-12-21T13:53:41.850999"
     },
@@ -86,7 +82,6 @@
         "region": "Nord",
         "postalCode": "01 BP 7339"
       },
-      "avatar": "https://i.pravatar.cc/150?img=5",
       "status": "active",
       "createdAt": "2025-09-13T13:53:41.850999",
       "vendorId": 1
@@ -105,7 +100,6 @@
         "region": "Hauts-Bassins",
         "postalCode": "01 BP 3132"
       },
-      "avatar": "https://i.pravatar.cc/150?img=6",
       "status": "active",
       "createdAt": "2025-08-04T13:53:41.850999",
       "vendorId": 2
@@ -124,7 +118,6 @@
         "region": "Hauts-Bassins",
         "postalCode": "01 BP 7765"
       },
-      "avatar": "https://i.pravatar.cc/150?img=7",
       "status": "active",
       "createdAt": "2025-06-19T13:53:41.850999"
     },
@@ -142,7 +135,6 @@
         "region": "Hauts-Bassins",
         "postalCode": "01 BP 5993"
       },
-      "avatar": "https://i.pravatar.cc/150?img=8",
       "status": "active",
       "createdAt": "2025-04-10T13:53:41.850999"
     },
@@ -160,7 +152,6 @@
         "region": "Centre",
         "postalCode": "01 BP 8987"
       },
-      "avatar": "https://i.pravatar.cc/150?img=9",
       "status": "active",
       "createdAt": "2025-08-09T13:53:41.850999"
     },
@@ -178,7 +169,6 @@
         "region": "Centre",
         "postalCode": "01 BP 7888"
       },
-      "avatar": "https://i.pravatar.cc/150?img=10",
       "status": "active",
       "createdAt": "2025-03-21T13:53:41.850999",
       "vendorId": 3
@@ -197,7 +187,6 @@
         "region": "Centre",
         "postalCode": "01 BP 4388"
       },
-      "avatar": "https://i.pravatar.cc/150?img=11",
       "status": "active",
       "createdAt": "2025-03-19T13:53:41.850999"
     },
@@ -215,7 +204,6 @@
         "region": "Nord",
         "postalCode": "01 BP 7603"
       },
-      "avatar": "https://i.pravatar.cc/150?img=12",
       "status": "active",
       "createdAt": "2025-02-27T13:53:41.852000"
     },
@@ -233,7 +221,6 @@
         "region": "Centre-Ouest",
         "postalCode": "01 BP 9031"
       },
-      "avatar": "https://i.pravatar.cc/150?img=13",
       "status": "active",
       "createdAt": "2025-06-29T13:53:41.852000"
     },
@@ -251,7 +238,6 @@
         "region": "Centre",
         "postalCode": "01 BP 5241"
       },
-      "avatar": "https://i.pravatar.cc/150?img=14",
       "status": "active",
       "createdAt": "2025-08-11T13:53:41.852000",
       "vendorId": 4
@@ -270,7 +256,6 @@
         "region": "Centre-Ouest",
         "postalCode": "01 BP 3222"
       },
-      "avatar": "https://i.pravatar.cc/150?img=15",
       "status": "active",
       "createdAt": "2025-08-06T13:53:41.852000"
     },
@@ -288,7 +273,6 @@
         "region": "Centre-Ouest",
         "postalCode": "01 BP 9181"
       },
-      "avatar": "https://i.pravatar.cc/150?img=16",
       "status": "active",
       "createdAt": "2025-07-14T13:53:41.852000"
     },
@@ -306,7 +290,6 @@
         "region": "Nord",
         "postalCode": "01 BP 5146"
       },
-      "avatar": "https://i.pravatar.cc/150?img=17",
       "status": "active",
       "createdAt": "2025-10-09T13:53:41.852997",
       "vendorId": 5
@@ -325,7 +308,6 @@
         "region": "Centre-Ouest",
         "postalCode": "01 BP 6080"
       },
-      "avatar": "https://i.pravatar.cc/150?img=18",
       "status": "active",
       "createdAt": "2025-04-24T13:53:41.852997"
     },
@@ -343,7 +325,6 @@
         "region": "Centre-Ouest",
         "postalCode": "01 BP 7109"
       },
-      "avatar": "https://i.pravatar.cc/150?img=19",
       "status": "active",
       "createdAt": "2025-06-12T13:53:41.852997"
     },
@@ -361,7 +342,6 @@
         "region": "Hauts-Bassins",
         "postalCode": "01 BP 2710"
       },
-      "avatar": "https://i.pravatar.cc/150?img=20",
       "status": "active",
       "createdAt": "2025-07-12T13:53:41.852997",
       "vendorId": 6
@@ -380,7 +360,6 @@
         "region": "Centre",
         "postalCode": "01 BP 9153"
       },
-      "avatar": "https://i.pravatar.cc/150?img=21",
       "status": "active",
       "createdAt": "2026-01-03T13:53:41.852997",
       "vendorId": 7
@@ -399,7 +378,6 @@
         "region": "Centre",
         "postalCode": "01 BP 6420"
       },
-      "avatar": "https://i.pravatar.cc/150?img=22",
       "status": "active",
       "createdAt": "2025-07-03T13:53:41.852997",
       "vendorId": 8
@@ -418,7 +396,6 @@
         "region": "Nord",
         "postalCode": "01 BP 7336"
       },
-      "avatar": "https://i.pravatar.cc/150?img=23",
       "status": "active",
       "createdAt": "2025-02-19T13:53:41.852997"
     },
@@ -436,7 +413,6 @@
         "region": "Centre-Ouest",
         "postalCode": "01 BP 9027"
       },
-      "avatar": "https://i.pravatar.cc/150?img=24",
       "status": "active",
       "createdAt": "2025-06-20T13:53:41.852997",
       "vendorId": 9
@@ -455,7 +431,6 @@
         "region": "Nord",
         "postalCode": "01 BP 8750"
       },
-      "avatar": "https://i.pravatar.cc/150?img=25",
       "status": "active",
       "createdAt": "2025-11-18T13:53:41.852997"
     },
@@ -473,7 +448,6 @@
         "region": "Hauts-Bassins",
         "postalCode": "01 BP 3155"
       },
-      "avatar": "https://i.pravatar.cc/150?img=26",
       "status": "active",
       "createdAt": "2025-09-27T13:53:41.852997"
     },
@@ -491,7 +465,6 @@
         "region": "Nord",
         "postalCode": "01 BP 6496"
       },
-      "avatar": "https://i.pravatar.cc/150?img=27",
       "status": "active",
       "createdAt": "2025-10-08T13:53:41.852997"
     },
@@ -509,7 +482,6 @@
         "region": "Nord",
         "postalCode": "01 BP 9760"
       },
-      "avatar": "https://i.pravatar.cc/150?img=28",
       "status": "active",
       "createdAt": "2025-07-24T13:53:41.852997"
     },
@@ -527,7 +499,6 @@
         "region": "Centre",
         "postalCode": "01 BP 7511"
       },
-      "avatar": "https://i.pravatar.cc/150?img=29",
       "status": "active",
       "createdAt": "2025-09-17T13:53:41.852997"
     },
@@ -545,7 +516,6 @@
         "region": "Nord",
         "postalCode": "01 BP 8474"
       },
-      "avatar": "https://i.pravatar.cc/150?img=30",
       "status": "active",
       "createdAt": "2026-01-12T13:53:41.852997",
       "vendorId": 10
@@ -813,7 +783,6 @@
       "slug": "cereales-graines",
       "description": "Mil, sorgho, mais, riz local et autres cereales",
       "icon": "pi-sun",
-      "image": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400",
       "productCount": 18,
       "order": 1,
       "isActive": true
@@ -824,7 +793,6 @@
       "slug": "fruits-legumes",
       "description": "Produits frais de nos maraichers",
       "icon": "pi-shopping-bag",
-      "image": "https://images.unsplash.com/photo-1464454709131-ffd692591ee5?w=400",
       "productCount": 23,
       "order": 2,
       "isActive": true
@@ -835,7 +803,6 @@
       "slug": "artisanat",
       "description": "Objets d'art et artisanat burkinabe",
       "icon": "pi-gift",
-      "image": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=400",
       "productCount": 19,
       "order": 3,
       "isActive": true
@@ -846,7 +813,6 @@
       "slug": "textile-faso-dan-fani",
       "description": "Tissus traditionnels et vetements",
       "icon": "pi-th-large",
-      "image": "https://images.unsplash.com/photo-1618453292507-4959ece6429e?w=400",
       "productCount": 14,
       "order": 4,
       "isActive": true
@@ -857,7 +823,6 @@
       "slug": "karite-cosmetiques",
       "description": "Beurre de karite et produits derives",
       "icon": "pi-heart",
-      "image": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400",
       "productCount": 12,
       "order": 5,
       "isActive": true
@@ -868,7 +833,6 @@
       "slug": "epices-condiments",
       "description": "Soumbala, piment, gingembre et autres epices",
       "icon": "pi-star",
-      "image": "https://images.unsplash.com/photo-1596040033229-a0b4f8e27bc8?w=400",
       "productCount": 12,
       "order": 6,
       "isActive": true
@@ -879,7 +843,6 @@
       "slug": "volaille-oeufs",
       "description": "Poulets bicyclette et oeufs frais",
       "icon": "pi-circle",
-      "image": "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400",
       "productCount": 7,
       "order": 7,
       "isActive": true
@@ -890,7 +853,6 @@
       "slug": "miel-produits-ruche",
       "description": "Miel naturel et produits apicoles",
       "icon": "pi-globe",
-      "image": "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=400",
       "productCount": 7,
       "order": 8,
       "isActive": true
@@ -901,7 +863,6 @@
       "slug": "boissons-traditionnelles",
       "description": "Dolo, bissap, gingembre et jus locaux",
       "icon": "pi-cup",
-      "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400",
       "productCount": 8,
       "order": 9,
       "isActive": true
@@ -912,7 +873,6 @@
       "slug": "tubercules-racines",
       "description": "Ignames, patates douces, manioc",
       "icon": "pi-bookmark",
-      "image": "https://images.unsplash.com/photo-1568584711271-3c08f2095e7c?w=400",
       "productCount": 6,
       "order": 10,
       "isActive": true
@@ -924,8 +884,6 @@
       "userId": 5,
       "shopName": "Cooperative Wend Panga",
       "description": "Specialiste des produits locaux du Burkina Faso - Fruits & Legumes",
-      "logo": "https://i.pravatar.cc/200?img=31",
-      "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
       "category": "Tubercules & Racines",
       "rating": 4.8,
       "reviewCount": 87,
@@ -962,8 +920,6 @@
       "userId": 6,
       "shopName": "Artisanat de Bobo",
       "description": "Specialiste des produits locaux du Burkina Faso - Boissons Traditionnelles",
-      "logo": "https://i.pravatar.cc/200?img=32",
-      "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
       "category": "Cereales & Graines",
       "rating": 4.5,
       "reviewCount": 246,
@@ -1000,8 +956,6 @@
       "userId": 10,
       "shopName": "Karite d'Or",
       "description": "Specialiste des produits locaux du Burkina Faso - Fruits & Legumes",
-      "logo": "https://i.pravatar.cc/200?img=33",
-      "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
       "category": "Artisanat",
       "rating": 4.9,
       "reviewCount": 241,
@@ -1038,8 +992,6 @@
       "userId": 14,
       "shopName": "Faso Dan Fani Traditionnel",
       "description": "Specialiste des produits locaux du Burkina Faso - Cereales & Graines",
-      "logo": "https://i.pravatar.cc/200?img=34",
-      "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
       "category": "Boissons Traditionnelles",
       "rating": 4.6,
       "reviewCount": 253,
@@ -1076,8 +1028,6 @@
       "userId": 17,
       "shopName": "Fruits du Sahel",
       "description": "Specialiste des produits locaux du Burkina Faso - Fruits & Legumes",
-      "logo": "https://i.pravatar.cc/200?img=35",
-      "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
       "category": "Boissons Traditionnelles",
       "rating": 4.5,
       "reviewCount": 123,
@@ -1114,8 +1064,6 @@
       "userId": 20,
       "shopName": "Bio Burkina",
       "description": "Specialiste des produits locaux du Burkina Faso - Epices & Condiments",
-      "logo": "https://i.pravatar.cc/200?img=36",
-      "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
       "category": "Boissons Traditionnelles",
       "rating": 4.9,
       "reviewCount": 175,
@@ -1152,8 +1100,6 @@
       "userId": 21,
       "shopName": "Terroir du Faso",
       "description": "Specialiste des produits locaux du Burkina Faso - Artisanat",
-      "logo": "https://i.pravatar.cc/200?img=37",
-      "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
       "category": "Artisanat",
       "rating": 4.6,
       "reviewCount": 60,
@@ -1190,8 +1136,6 @@
       "userId": 22,
       "shopName": "Saveurs Locales",
       "description": "Specialiste des produits locaux du Burkina Faso - Fruits & Legumes",
-      "logo": "https://i.pravatar.cc/200?img=38",
-      "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
       "category": "Volaille & Oeufs",
       "rating": 4.4,
       "reviewCount": 209,
@@ -1228,8 +1172,6 @@
       "userId": 24,
       "shopName": "Artisans du Sahel",
       "description": "Specialiste des produits locaux du Burkina Faso - Boissons Traditionnelles",
-      "logo": "https://i.pravatar.cc/200?img=39",
-      "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
       "category": "Volaille & Oeufs",
       "rating": 4.6,
       "reviewCount": 223,
@@ -1266,8 +1208,6 @@
       "userId": 30,
       "shopName": "Tissage Traditionnel",
       "description": "Specialiste des produits locaux du Burkina Faso - Tubercules & Racines",
-      "logo": "https://i.pravatar.cc/200?img=40",
-      "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
       "category": "Miel & Produits de la Ruche",
       "rating": 4.6,
       "reviewCount": 111,
@@ -1312,10 +1252,7 @@
       "price": 35000,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80",
-        "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 10,
       "minOrder": 1,
       "maxOrder": 58,
@@ -1343,10 +1280,7 @@
       "price": 800,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80",
-        "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=80"
-      ],
+      "images": [],
       "stock": 122,
       "minOrder": 1,
       "maxOrder": 40,
@@ -1375,10 +1309,7 @@
       "price": 600,
       "compareAtPrice": 773,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80",
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 416,
       "minOrder": 1,
       "maxOrder": 50,
@@ -1408,10 +1339,7 @@
       "price": 25000,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80",
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 489,
       "minOrder": 1,
       "maxOrder": 67,
@@ -1439,10 +1367,7 @@
       "price": 15000,
       "compareAtPrice": 17288,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80",
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 453,
       "minOrder": 1,
       "maxOrder": 47,
@@ -1471,10 +1396,7 @@
       "price": 800,
       "compareAtPrice": 1006,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80",
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 141,
       "minOrder": 1,
       "maxOrder": 93,
@@ -1503,10 +1425,7 @@
       "price": 500,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80",
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 452,
       "minOrder": 1,
       "maxOrder": 91,
@@ -1535,10 +1454,7 @@
       "price": 1500,
       "compareAtPrice": 1765,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80",
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 290,
       "minOrder": 1,
       "maxOrder": 96,
@@ -1567,10 +1483,7 @@
       "price": 1200,
       "compareAtPrice": 1500,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=80",
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 144,
       "minOrder": 1,
       "maxOrder": 67,
@@ -1600,10 +1513,7 @@
       "price": 35000,
       "compareAtPrice": 43879,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80",
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 252,
       "minOrder": 1,
       "maxOrder": 38,
@@ -1632,10 +1542,7 @@
       "price": 1500,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=80",
-        "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 113,
       "minOrder": 1,
       "maxOrder": 41,
@@ -1663,10 +1570,7 @@
       "price": 45000,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80",
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 27,
       "minOrder": 1,
       "maxOrder": 70,
@@ -1696,10 +1600,7 @@
       "price": 25000,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80",
-        "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=80"
-      ],
+      "images": [],
       "stock": 272,
       "minOrder": 1,
       "maxOrder": 29,
@@ -1727,10 +1628,7 @@
       "price": 5000,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80",
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 407,
       "minOrder": 1,
       "maxOrder": 67,
@@ -1760,10 +1658,7 @@
       "price": 500,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80",
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 392,
       "minOrder": 1,
       "maxOrder": 33,
@@ -1791,10 +1686,7 @@
       "price": 45000,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=80",
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 290,
       "minOrder": 1,
       "maxOrder": 58,
@@ -1824,10 +1716,7 @@
       "price": 45000,
       "compareAtPrice": 53088,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80",
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 327,
       "minOrder": 1,
       "maxOrder": 39,
@@ -1855,10 +1744,7 @@
       "price": 5000,
       "compareAtPrice": 6352,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=80",
-        "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 32,
       "minOrder": 1,
       "maxOrder": 31,
@@ -1888,10 +1774,7 @@
       "price": 2000,
       "compareAtPrice": 2335,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80",
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80"
-      ],
+      "images": [],
       "stock": 310,
       "minOrder": 1,
       "maxOrder": 64,
@@ -1919,10 +1802,7 @@
       "price": 35000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80",
-        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 334,
       "minOrder": 1,
       "maxOrder": 95,
@@ -1952,10 +1832,7 @@
       "price": 12000,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=800&q=80",
-        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 161,
       "minOrder": 1,
       "maxOrder": 86,
@@ -1983,10 +1860,7 @@
       "price": 450,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80",
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 131,
       "minOrder": 1,
       "maxOrder": 23,
@@ -2014,10 +1888,7 @@
       "price": 8000,
       "compareAtPrice": 9997,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80",
-        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 324,
       "minOrder": 1,
       "maxOrder": 96,
@@ -2046,10 +1917,7 @@
       "price": 8000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80",
-        "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=800&q=80"
-      ],
+      "images": [],
       "stock": 309,
       "minOrder": 1,
       "maxOrder": 54,
@@ -2077,10 +1945,7 @@
       "price": 35000,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80",
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80"
-      ],
+      "images": [],
       "stock": 461,
       "minOrder": 1,
       "maxOrder": 84,
@@ -2110,10 +1975,7 @@
       "price": 1000,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=800&q=80",
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 10,
       "minOrder": 1,
       "maxOrder": 64,
@@ -2143,10 +2005,7 @@
       "price": 500,
       "compareAtPrice": 596,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80",
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 269,
       "minOrder": 1,
       "maxOrder": 21,
@@ -2175,10 +2034,7 @@
       "price": 1500,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80",
-        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 69,
       "minOrder": 1,
       "maxOrder": 76,
@@ -2207,10 +2063,7 @@
       "price": 500,
       "compareAtPrice": 599,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80",
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80"
-      ],
+      "images": [],
       "stock": 461,
       "minOrder": 1,
       "maxOrder": 67,
@@ -2238,10 +2091,7 @@
       "price": 45000,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=800&q=80",
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80"
-      ],
+      "images": [],
       "stock": 146,
       "minOrder": 1,
       "maxOrder": 89,
@@ -2270,10 +2120,7 @@
       "price": 12000,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80",
-        "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=800&q=80"
-      ],
+      "images": [],
       "stock": 88,
       "minOrder": 1,
       "maxOrder": 97,
@@ -2302,10 +2149,7 @@
       "price": 400,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=800&q=80",
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 491,
       "minOrder": 1,
       "maxOrder": 65,
@@ -2334,10 +2178,7 @@
       "price": 5000,
       "compareAtPrice": 6169,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80",
-        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 330,
       "minOrder": 1,
       "maxOrder": 84,
@@ -2367,10 +2208,7 @@
       "price": 1200,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=800&q=80",
-        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 280,
       "minOrder": 1,
       "maxOrder": 83,
@@ -2400,10 +2238,7 @@
       "price": 45000,
       "compareAtPrice": 53130,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80",
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80"
-      ],
+      "images": [],
       "stock": 329,
       "minOrder": 1,
       "maxOrder": 76,
@@ -2432,10 +2267,7 @@
       "price": 600,
       "compareAtPrice": 695,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=800&q=80",
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80"
-      ],
+      "images": [],
       "stock": 350,
       "minOrder": 1,
       "maxOrder": 40,
@@ -2465,10 +2297,7 @@
       "price": 600,
       "compareAtPrice": 732,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80",
-        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 246,
       "minOrder": 1,
       "maxOrder": 95,
@@ -2497,10 +2326,7 @@
       "price": 1000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80",
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80"
-      ],
+      "images": [],
       "stock": 441,
       "minOrder": 1,
       "maxOrder": 98,
@@ -2528,10 +2354,7 @@
       "price": 1200,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80",
-        "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80"
-      ],
+      "images": [],
       "stock": 369,
       "minOrder": 1,
       "maxOrder": 88,
@@ -2561,10 +2384,7 @@
       "price": 8000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=800&q=80",
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80"
-      ],
+      "images": [],
       "stock": 274,
       "minOrder": 1,
       "maxOrder": 77,
@@ -2593,10 +2413,7 @@
       "price": 8000,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80",
-        "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80"
-      ],
+      "images": [],
       "stock": 75,
       "minOrder": 1,
       "maxOrder": 56,
@@ -2624,10 +2441,7 @@
       "price": 8000,
       "compareAtPrice": 9626,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80",
-        "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=800&q=80"
-      ],
+      "images": [],
       "stock": 326,
       "minOrder": 1,
       "maxOrder": 28,
@@ -2657,10 +2471,7 @@
       "price": 12000,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=800&q=80",
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80"
-      ],
+      "images": [],
       "stock": 454,
       "minOrder": 1,
       "maxOrder": 32,
@@ -2690,10 +2501,7 @@
       "price": 1000,
       "compareAtPrice": 1224,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 438,
       "minOrder": 1,
       "maxOrder": 54,
@@ -2721,10 +2529,7 @@
       "price": 12000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80",
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80"
-      ],
+      "images": [],
       "stock": 370,
       "minOrder": 1,
       "maxOrder": 39,
@@ -2753,10 +2558,7 @@
       "price": 3000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&q=80",
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80"
-      ],
+      "images": [],
       "stock": 410,
       "minOrder": 1,
       "maxOrder": 83,
@@ -2786,10 +2588,7 @@
       "price": 2000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=800&q=80",
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80"
-      ],
+      "images": [],
       "stock": 469,
       "minOrder": 1,
       "maxOrder": 23,
@@ -2819,10 +2618,7 @@
       "price": 400,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 255,
       "minOrder": 1,
       "maxOrder": 61,
@@ -2852,10 +2648,7 @@
       "price": 45000,
       "compareAtPrice": 53511,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80",
-        "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&q=80"
-      ],
+      "images": [],
       "stock": 73,
       "minOrder": 1,
       "maxOrder": 90,
@@ -2883,10 +2676,7 @@
       "price": 400,
       "compareAtPrice": 470,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 148,
       "minOrder": 1,
       "maxOrder": 73,
@@ -2916,10 +2706,7 @@
       "price": 600,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 465,
       "minOrder": 1,
       "maxOrder": 73,
@@ -2949,10 +2736,7 @@
       "price": 5000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 50,
       "minOrder": 1,
       "maxOrder": 91,
@@ -2982,10 +2766,7 @@
       "price": 35000,
       "compareAtPrice": 44815,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 21,
       "minOrder": 1,
       "maxOrder": 22,
@@ -3013,10 +2794,7 @@
       "price": 3000,
       "compareAtPrice": 3563,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=800&q=80",
-        "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&q=80"
-      ],
+      "images": [],
       "stock": 175,
       "minOrder": 1,
       "maxOrder": 58,
@@ -3046,10 +2824,7 @@
       "price": 35000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 99,
       "minOrder": 1,
       "maxOrder": 69,
@@ -3078,10 +2853,7 @@
       "price": 450,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 111,
       "minOrder": 1,
       "maxOrder": 97,
@@ -3110,10 +2882,7 @@
       "price": 1200,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80",
-        "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=800&q=80"
-      ],
+      "images": [],
       "stock": 484,
       "minOrder": 1,
       "maxOrder": 52,
@@ -3142,10 +2911,7 @@
       "price": 600,
       "compareAtPrice": 717,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 405,
       "minOrder": 1,
       "maxOrder": 78,
@@ -3173,10 +2939,7 @@
       "price": 25000,
       "compareAtPrice": 29171,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 469,
       "minOrder": 1,
       "maxOrder": 63,
@@ -3205,10 +2968,7 @@
       "price": 600,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80",
-        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
-      ],
+      "images": [],
       "stock": 33,
       "minOrder": 1,
       "maxOrder": 47,
@@ -3237,10 +2997,7 @@
       "price": 2000,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1558769132-cb1aea3c8565?w=800&q=80",
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80"
-      ],
+      "images": [],
       "stock": 307,
       "minOrder": 1,
       "maxOrder": 85,
@@ -3270,10 +3027,7 @@
       "price": 45000,
       "compareAtPrice": 54215,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80",
-        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80"
-      ],
+      "images": [],
       "stock": 153,
       "minOrder": 1,
       "maxOrder": 49,
@@ -3301,10 +3055,7 @@
       "price": 15000,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80",
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80"
-      ],
+      "images": [],
       "stock": 18,
       "minOrder": 1,
       "maxOrder": 76,
@@ -3334,10 +3085,7 @@
       "price": 2000,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80",
-        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80"
-      ],
+      "images": [],
       "stock": 287,
       "minOrder": 1,
       "maxOrder": 29,
@@ -3365,10 +3113,7 @@
       "price": 15000,
       "compareAtPrice": 17804,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80",
-        "https://images.unsplash.com/photo-1558769132-cb1aea3c8565?w=800&q=80"
-      ],
+      "images": [],
       "stock": 313,
       "minOrder": 1,
       "maxOrder": 40,
@@ -3397,10 +3142,7 @@
       "price": 1500,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1558769132-cb1aea3c8565?w=800&q=80",
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80"
-      ],
+      "images": [],
       "stock": 92,
       "minOrder": 1,
       "maxOrder": 37,
@@ -3429,10 +3171,7 @@
       "price": 500,
       "compareAtPrice": 631,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1558769132-cb1aea3c8565?w=800&q=80",
-        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80"
-      ],
+      "images": [],
       "stock": 199,
       "minOrder": 1,
       "maxOrder": 23,
@@ -3461,10 +3200,7 @@
       "price": 12000,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80",
-        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80"
-      ],
+      "images": [],
       "stock": 44,
       "minOrder": 1,
       "maxOrder": 27,
@@ -3492,10 +3228,7 @@
       "price": 25000,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80",
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80"
-      ],
+      "images": [],
       "stock": 436,
       "minOrder": 1,
       "maxOrder": 83,
@@ -3525,10 +3258,7 @@
       "price": 45000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80",
-        "https://images.unsplash.com/photo-1558769132-cb1aea3c8565?w=800&q=80"
-      ],
+      "images": [],
       "stock": 496,
       "minOrder": 1,
       "maxOrder": 100,
@@ -3556,10 +3286,7 @@
       "price": 400,
       "compareAtPrice": 464,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80",
-        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80"
-      ],
+      "images": [],
       "stock": 174,
       "minOrder": 1,
       "maxOrder": 71,
@@ -3587,10 +3314,7 @@
       "price": 15000,
       "compareAtPrice": 17615,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80",
-        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80"
-      ],
+      "images": [],
       "stock": 416,
       "minOrder": 1,
       "maxOrder": 32,
@@ -3618,10 +3342,7 @@
       "price": 35000,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80",
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80"
-      ],
+      "images": [],
       "stock": 122,
       "minOrder": 1,
       "maxOrder": 48,
@@ -3650,10 +3371,7 @@
       "price": 2000,
       "compareAtPrice": 2461,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&q=80",
-        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80"
-      ],
+      "images": [],
       "stock": 342,
       "minOrder": 1,
       "maxOrder": 73,
@@ -3683,10 +3401,7 @@
       "price": 800,
       "compareAtPrice": 959,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1571875257727-256c39da42af?w=800&q=80",
-        "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 32,
       "minOrder": 1,
       "maxOrder": 59,
@@ -3716,10 +3431,7 @@
       "price": 1000,
       "compareAtPrice": 1188,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=800&q=80",
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 39,
       "minOrder": 1,
       "maxOrder": 86,
@@ -3748,10 +3460,7 @@
       "price": 450,
       "compareAtPrice": 546,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&q=80",
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 422,
       "minOrder": 1,
       "maxOrder": 93,
@@ -3779,10 +3488,7 @@
       "price": 600,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1571875257727-256c39da42af?w=800&q=80",
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 337,
       "minOrder": 1,
       "maxOrder": 94,
@@ -3811,10 +3517,7 @@
       "price": 1500,
       "compareAtPrice": 1846,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80",
-        "https://images.unsplash.com/photo-1571875257727-256c39da42af?w=800&q=80"
-      ],
+      "images": [],
       "stock": 489,
       "minOrder": 1,
       "maxOrder": 38,
@@ -3844,10 +3547,7 @@
       "price": 15000,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1571875257727-256c39da42af?w=800&q=80",
-        "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&q=80"
-      ],
+      "images": [],
       "stock": 195,
       "minOrder": 1,
       "maxOrder": 79,
@@ -3877,10 +3577,7 @@
       "price": 35000,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80",
-        "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&q=80"
-      ],
+      "images": [],
       "stock": 442,
       "minOrder": 1,
       "maxOrder": 97,
@@ -3910,10 +3607,7 @@
       "price": 25000,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80",
-        "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 47,
       "minOrder": 1,
       "maxOrder": 96,
@@ -3943,10 +3637,7 @@
       "price": 1500,
       "compareAtPrice": 1911,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1571875257727-256c39da42af?w=800&q=80",
-        "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 46,
       "minOrder": 1,
       "maxOrder": 82,
@@ -3976,10 +3667,7 @@
       "price": 600,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80",
-        "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=800&q=80"
-      ],
+      "images": [],
       "stock": 157,
       "minOrder": 1,
       "maxOrder": 35,
@@ -4007,10 +3695,7 @@
       "price": 600,
       "compareAtPrice": 777,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=800&q=80",
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 421,
       "minOrder": 1,
       "maxOrder": 34,
@@ -4039,10 +3724,7 @@
       "price": 1500,
       "compareAtPrice": 1800,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&q=80",
-        "https://images.unsplash.com/photo-1571875257727-256c39da42af?w=800&q=80"
-      ],
+      "images": [],
       "stock": 138,
       "minOrder": 1,
       "maxOrder": 29,
@@ -4072,10 +3754,7 @@
       "price": 45000,
       "compareAtPrice": 52101,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1599909533730-f9d7e4d3a3e3?w=800&q=80",
-        "https://images.unsplash.com/photo-1596040033229-a0b3b1b1e2a0?w=800&q=80"
-      ],
+      "images": [],
       "stock": 388,
       "minOrder": 1,
       "maxOrder": 70,
@@ -4103,10 +3782,7 @@
       "price": 12000,
       "compareAtPrice": 14976,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1596040033229-a0b3b1b1e2a0?w=800&q=80",
-        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80"
-      ],
+      "images": [],
       "stock": 252,
       "minOrder": 1,
       "maxOrder": 23,
@@ -4135,10 +3811,7 @@
       "price": 15000,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1596040033229-a0b3b1b1e2a0?w=800&q=80",
-        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80"
-      ],
+      "images": [],
       "stock": 282,
       "minOrder": 1,
       "maxOrder": 34,
@@ -4166,10 +3839,7 @@
       "price": 12000,
       "compareAtPrice": 14793,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80",
-        "https://images.unsplash.com/photo-1599909533730-f9d7e4d3a3e3?w=800&q=80"
-      ],
+      "images": [],
       "stock": 190,
       "minOrder": 1,
       "maxOrder": 80,
@@ -4199,10 +3869,7 @@
       "price": 600,
       "compareAtPrice": 776,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80",
-        "https://images.unsplash.com/photo-1599909533730-f9d7e4d3a3e3?w=800&q=80"
-      ],
+      "images": [],
       "stock": 407,
       "minOrder": 1,
       "maxOrder": 22,
@@ -4230,10 +3897,7 @@
       "price": 2000,
       "compareAtPrice": 2455,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1599909533730-f9d7e4d3a3e3?w=800&q=80",
-        "https://images.unsplash.com/photo-1596040033229-a0b3b1b1e2a0?w=800&q=80"
-      ],
+      "images": [],
       "stock": 292,
       "minOrder": 1,
       "maxOrder": 73,
@@ -4263,10 +3927,7 @@
       "price": 45000,
       "compareAtPrice": 54772,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1599909533730-f9d7e4d3a3e3?w=800&q=80",
-        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80"
-      ],
+      "images": [],
       "stock": 394,
       "minOrder": 1,
       "maxOrder": 55,
@@ -4295,10 +3956,7 @@
       "price": 600,
       "compareAtPrice": 710,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1596040033229-a0b3b1b1e2a0?w=800&q=80",
-        "https://images.unsplash.com/photo-1599909533730-f9d7e4d3a3e3?w=800&q=80"
-      ],
+      "images": [],
       "stock": 36,
       "minOrder": 1,
       "maxOrder": 48,
@@ -4328,10 +3986,7 @@
       "price": 8000,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80",
-        "https://images.unsplash.com/photo-1596040033229-a0b3b1b1e2a0?w=800&q=80"
-      ],
+      "images": [],
       "stock": 306,
       "minOrder": 1,
       "maxOrder": 85,
@@ -4361,10 +4016,7 @@
       "price": 1000,
       "compareAtPrice": 1229,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1596040033229-a0b3b1b1e2a0?w=800&q=80",
-        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80"
-      ],
+      "images": [],
       "stock": 447,
       "minOrder": 1,
       "maxOrder": 90,
@@ -4394,10 +4046,7 @@
       "price": 450,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80",
-        "https://images.unsplash.com/photo-1599909533730-f9d7e4d3a3e3?w=800&q=80"
-      ],
+      "images": [],
       "stock": 370,
       "minOrder": 1,
       "maxOrder": 54,
@@ -4426,10 +4075,7 @@
       "price": 1200,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80",
-        "https://images.unsplash.com/photo-1599909533730-f9d7e4d3a3e3?w=800&q=80"
-      ],
+      "images": [],
       "stock": 196,
       "minOrder": 1,
       "maxOrder": 68,
@@ -4459,10 +4105,7 @@
       "price": 5000,
       "compareAtPrice": 5805,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1582169296194-e4d644c48063?w=800&q=80",
-        "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&q=80"
-      ],
+      "images": [],
       "stock": 446,
       "minOrder": 1,
       "maxOrder": 85,
@@ -4492,10 +4135,7 @@
       "price": 12000,
       "compareAtPrice": 14206,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1582169296194-e4d644c48063?w=800&q=80",
-        "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&q=80"
-      ],
+      "images": [],
       "stock": 380,
       "minOrder": 1,
       "maxOrder": 43,
@@ -4525,10 +4165,7 @@
       "price": 400,
       "compareAtPrice": 501,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&q=80",
-        "https://images.unsplash.com/photo-1582169296194-e4d644c48063?w=800&q=80"
-      ],
+      "images": [],
       "stock": 227,
       "minOrder": 1,
       "maxOrder": 74,
@@ -4558,10 +4195,7 @@
       "price": 1500,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1582169296194-e4d644c48063?w=800&q=80",
-        "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&q=80"
-      ],
+      "images": [],
       "stock": 27,
       "minOrder": 1,
       "maxOrder": 46,
@@ -4591,10 +4225,7 @@
       "price": 450,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&q=80",
-        "https://images.unsplash.com/photo-1582169296194-e4d644c48063?w=800&q=80"
-      ],
+      "images": [],
       "stock": 55,
       "minOrder": 1,
       "maxOrder": 95,
@@ -4624,10 +4255,7 @@
       "price": 15000,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&q=80",
-        "https://images.unsplash.com/photo-1569288063643-5d29ad64df09?w=800&q=80"
-      ],
+      "images": [],
       "stock": 292,
       "minOrder": 1,
       "maxOrder": 52,
@@ -4656,10 +4284,7 @@
       "price": 1500,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1569288063643-5d29ad64df09?w=800&q=80",
-        "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&q=80"
-      ],
+      "images": [],
       "stock": 249,
       "minOrder": 1,
       "maxOrder": 35,
@@ -4687,10 +4312,7 @@
       "price": 1000,
       "compareAtPrice": 1203,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=800&q=80",
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80"
-      ],
+      "images": [],
       "stock": 423,
       "minOrder": 1,
       "maxOrder": 60,
@@ -4719,10 +4341,7 @@
       "price": 12000,
       "compareAtPrice": 14344,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1471943311424-646960669fbc?w=800&q=80",
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80"
-      ],
+      "images": [],
       "stock": 420,
       "minOrder": 1,
       "maxOrder": 21,
@@ -4750,10 +4369,7 @@
       "price": 3000,
       "compareAtPrice": null,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1471943311424-646960669fbc?w=800&q=80",
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80"
-      ],
+      "images": [],
       "stock": 53,
       "minOrder": 1,
       "maxOrder": 80,
@@ -4782,10 +4398,7 @@
       "price": 1200,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1471943311424-646960669fbc?w=800&q=80",
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80"
-      ],
+      "images": [],
       "stock": 52,
       "minOrder": 1,
       "maxOrder": 28,
@@ -4814,10 +4427,7 @@
       "price": 1200,
       "compareAtPrice": null,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1587049352846-4a222e784084?w=800&q=80",
-        "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=800&q=80"
-      ],
+      "images": [],
       "stock": 244,
       "minOrder": 1,
       "maxOrder": 58,
@@ -4845,10 +4455,7 @@
       "price": 3000,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=800&q=80",
-        "https://images.unsplash.com/photo-1471943311424-646960669fbc?w=800&q=80"
-      ],
+      "images": [],
       "stock": 479,
       "minOrder": 1,
       "maxOrder": 78,
@@ -4878,10 +4485,7 @@
       "price": 450,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1471943311424-646960669fbc?w=800&q=80",
-        "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=800&q=80"
-      ],
+      "images": [],
       "stock": 202,
       "minOrder": 1,
       "maxOrder": 60,
@@ -4911,10 +4515,7 @@
       "price": 600,
       "compareAtPrice": 712,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=800&q=80",
-        "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80"
-      ],
+      "images": [],
       "stock": 229,
       "minOrder": 1,
       "maxOrder": 65,
@@ -4942,10 +4543,7 @@
       "price": 1500,
       "compareAtPrice": 1918,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1546548970-71785318a17b?w=800&q=80",
-        "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80"
-      ],
+      "images": [],
       "stock": 30,
       "minOrder": 1,
       "maxOrder": 66,
@@ -4974,10 +4572,7 @@
       "price": 3000,
       "compareAtPrice": null,
       "unit": "sac",
-      "images": [
-        "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80",
-        "https://images.unsplash.com/photo-1546548970-71785318a17b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 71,
       "minOrder": 1,
       "maxOrder": 49,
@@ -5005,10 +4600,7 @@
       "price": 8000,
       "compareAtPrice": 9513,
       "unit": "paquet",
-      "images": [
-        "https://images.unsplash.com/photo-1546548970-71785318a17b?w=800&q=80",
-        "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80"
-      ],
+      "images": [],
       "stock": 279,
       "minOrder": 1,
       "maxOrder": 44,
@@ -5036,10 +4628,7 @@
       "price": 25000,
       "compareAtPrice": null,
       "unit": "litre",
-      "images": [
-        "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=800&q=80",
-        "https://images.unsplash.com/photo-1546548970-71785318a17b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 229,
       "minOrder": 1,
       "maxOrder": 54,
@@ -5068,10 +4657,7 @@
       "price": 800,
       "compareAtPrice": null,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=800&q=80",
-        "https://images.unsplash.com/photo-1546548970-71785318a17b?w=800&q=80"
-      ],
+      "images": [],
       "stock": 395,
       "minOrder": 1,
       "maxOrder": 92,
@@ -5100,10 +4686,7 @@
       "price": 35000,
       "compareAtPrice": 40969,
       "unit": "piece",
-      "images": [
-        "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=800&q=80",
-        "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80"
-      ],
+      "images": [],
       "stock": 417,
       "minOrder": 1,
       "maxOrder": 87,
@@ -5131,10 +4714,7 @@
       "price": 3000,
       "compareAtPrice": 3705,
       "unit": "kg",
-      "images": [
-        "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80",
-        "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=800&q=80"
-      ],
+      "images": [],
       "stock": 342,
       "minOrder": 1,
       "maxOrder": 78,
@@ -10350,10 +9930,7 @@
         "price": 35000,
         "compareAtPrice": null,
         "unit": "sac",
-        "images": [
-          "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=80",
-          "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80"
-        ],
+        "images": [],
         "stock": 461,
         "minOrder": 1,
         "maxOrder": 84,
@@ -10376,8 +9953,6 @@
           "userId": 10,
           "shopName": "Karite d'Or",
           "description": "Specialiste des produits locaux du Burkina Faso - Fruits & Legumes",
-          "logo": "https://i.pravatar.cc/200?img=33",
-          "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
           "category": "Artisanat",
           "rating": 4.9,
           "reviewCount": 241,
@@ -10427,10 +10002,7 @@
         "price": 1500,
         "compareAtPrice": 1800,
         "unit": "kg",
-        "images": [
-          "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&q=80",
-          "https://images.unsplash.com/photo-1571875257727-256c39da42af?w=800&q=80"
-        ],
+        "images": [],
         "stock": 138,
         "minOrder": 1,
         "maxOrder": 29,
@@ -10453,8 +10025,6 @@
           "userId": 24,
           "shopName": "Artisans du Sahel",
           "description": "Specialiste des produits locaux du Burkina Faso - Boissons Traditionnelles",
-          "logo": "https://i.pravatar.cc/200?img=39",
-          "banner": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1200&h=300&fit=crop",
           "category": "Volaille & Oeufs",
           "rating": 4.6,
           "reviewCount": 223,

@@ -139,10 +139,19 @@ async def test_earnings_and_payouts(client, world):
     earnings = (await client.get("/orders/vendor/earnings", headers=seller)).json()
     assert earnings["pending"] == 1840 and earnings["available"] == 0 and earnings["commissionRate"] == 0.08
 
-    await _advance(client, seller, order["id"], "confirmed", "shipped", "delivered")
-    # Paiement à la livraison : la commande n'est encaissée qu'une fois tout livré
+    mine = await _advance(client, seller, order["id"], "confirmed", "shipped", "delivered")
+    # Espèces encore chez le livreur : rien n'est reversable tant qu'elles ne sont pas rendues
     assert (await client.get("/orders/vendor/earnings", headers=seller)).json()["available"] == 0
-    await _advance(client, seller2, order["id"], "confirmed", "shipped", "delivered")
+    await client.post(
+        "/orders/cash-remittances", headers=admin, json={"vendorOrderIds": [mine["vendorOrders"][0]["id"]]}
+    )
+    # Remise de caisse faite pour CE colis : reversable sans attendre les autres colis de la commande
+    assert (await client.get("/orders/vendor/earnings", headers=seller)).json()["available"] == 1840
+    assert (await client.get(f"/orders/{order['id']}", headers=customer)).json()["paymentStatus"] == "pending"
+    theirs = await _advance(client, seller2, order["id"], "confirmed", "shipped", "delivered")
+    await client.post(
+        "/orders/cash-remittances", headers=admin, json={"vendorOrderIds": [theirs["vendorOrders"][0]["id"]]}
+    )
 
     earnings = (await client.get("/orders/vendor/earnings", headers=seller)).json()
     assert earnings["available"] == 1840 and earnings["availableOrders"] == 1 and earnings["pending"] == 0

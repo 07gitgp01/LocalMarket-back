@@ -1,7 +1,11 @@
 """Soldes et reversements aux boutiques.
 
-Une sous-commande devient reversable quand elle est livrée ET que le client a
-payé (mobile money, ou espèces encaissées à la livraison). Un reversement
+La plateforme encaisse tous les paiements (Wave, Orange Money, espèces remises
+au livreur LocalMarket) et reverse ensuite à chaque boutique sa part, commission
+déduite. Elle ne reverse que l'argent qu'elle a réellement reçu : une
+sous-commande devient reversable quand elle est livrée ET que son argent est
+chez LocalMarket (paiement électronique réussi, ou espèces de CE colis rendues
+par le livreur lors d'une remise de caisse, sans attendre les autres colis). Un reversement
 regroupe toutes les sous-commandes reversables d'une boutique et fige leur
 `payout_id` : impossible de reverser deux fois la même vente.
 """
@@ -11,7 +15,7 @@ from __future__ import annotations
 import secrets
 from datetime import UTC, datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -22,12 +26,18 @@ from app.modules.orders import events
 from app.modules.orders.models import Order, VendorOrder, VendorPayout
 from app.modules.vendors import api as vendors_api
 
+CASH = "cash_on_delivery"
+CASHED_IN = or_(
+    and_(Order.payment_method != CASH, Order.payment_status == "paid"),
+    VendorOrder.cash_remitted_at.is_not(None),
+)
+
 
 def _eligible(vendor_id: int | None = None):
     stmt = (
         select(VendorOrder)
         .join(Order, Order.id == VendorOrder.order_id)
-        .where(VendorOrder.status == "delivered", VendorOrder.payout_id.is_(None), Order.payment_status == "paid")
+        .where(VendorOrder.status == "delivered", VendorOrder.payout_id.is_(None), CASHED_IN)
     )
     if vendor_id is not None:
         stmt = stmt.where(VendorOrder.vendor_id == vendor_id)
@@ -74,9 +84,7 @@ class PayoutService:
             await self.session.execute(
                 select(VendorOrder.vendor_id, func.sum(VendorOrder.payout_amount), func.count())
                 .join(Order, Order.id == VendorOrder.order_id)
-                .where(
-                    VendorOrder.status == "delivered", VendorOrder.payout_id.is_(None), Order.payment_status == "paid"
-                )
+                .where(VendorOrder.status == "delivered", VendorOrder.payout_id.is_(None), CASHED_IN)
                 .group_by(VendorOrder.vendor_id)
                 .order_by(func.sum(VendorOrder.payout_amount).desc())
             )
@@ -119,6 +127,52 @@ class PayoutService:
             orders_count=payout.orders_count,
         )
         return payout
+
+    # --- Remise de caisse des livreurs --------------------------------------
+    async def cash_to_remit(self) -> list[dict]:
+        """Colis livrés dont les espèces sont encore chez le livreur."""
+        rows = (
+            await self.session.execute(
+                select(VendorOrder, Order.order_number)
+                .join(Order, Order.id == VendorOrder.order_id)
+                .where(VendorOrder.cash_collected_at.is_not(None), VendorOrder.cash_remitted_at.is_(None))
+                .order_by(VendorOrder.cash_collected_at, VendorOrder.id)
+            )
+        ).all()
+        shops = await vendors_api.get_vendor_summaries(self.session, {vo.vendor_id for vo, _ in rows})
+        return [
+            {
+                "vendor_order_id": vo.id,
+                "number": vo.number,
+                "order_id": vo.order_id,
+                "order_number": order_number,
+                "vendor_id": vo.vendor_id,
+                "shop_name": shops[vo.vendor_id].shop_name if vo.vendor_id in shops else None,
+                "amount": vo.cash_collected_amount or 0,
+                "collected_at": vo.cash_collected_at,
+            }
+            for vo, order_number in rows
+        ]
+
+    async def remit_cash(self, vendor_order_ids: list[int], actor_id: int) -> dict:
+        """Enregistre que le livreur a rendu les espèces de ces colis (idempotent)."""
+        ids = set(vendor_order_ids)
+        rows = list(
+            await self.session.scalars(
+                select(VendorOrder).where(VendorOrder.id.in_(ids)).with_for_update(of=VendorOrder)
+            )
+        )
+        not_collected = sorted(ids - {vo.id for vo in rows if vo.cash_collected_at is not None})
+        if not_collected:
+            raise BusinessRuleError(
+                f"Aucune somme encaissée pour les colis {', '.join(map(str, not_collected))}", code="not_collected"
+            )
+        now = datetime.now(UTC)
+        fresh = [vo for vo in rows if vo.cash_remitted_at is None]
+        for vo in fresh:
+            vo.cash_remitted_at, vo.cash_remitted_by = now, actor_id
+        await self.session.commit()
+        return {"remitted": len(fresh), "amount": sum(vo.cash_collected_amount or 0 for vo in fresh)}
 
     async def list(self, params: PageParams, vendor_id: int | None = None) -> tuple[list[VendorPayout], int]:
         stmt = select(VendorPayout)

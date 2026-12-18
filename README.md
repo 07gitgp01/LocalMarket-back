@@ -36,7 +36,7 @@ python -m venv .venv && .venv/Scripts/activate      # Windows (sous Linux : sour
 pip install -r requirements-dev.txt
 cp .env.example .env                                 # puis adapter DATABASE_URL
 alembic upgrade head
-python -m scripts.seed                               # données de démo (facultatif)
+python -m scripts.seed                               # données de démo (facultatif) ; images générées dans le stockage media, aucune ressource externe
 uvicorn app.main:app --reload
 ```
 
@@ -143,14 +143,16 @@ Chaque opérateur est un adaptateur indépendant (`app/modules/payments/provider
 | Orange Money BF | Le client compose `*144*4*6*montant#`, reçoit un OTP et le saisit. L'API marchande répond immédiatement. | `orange.py` : XML OMPREQ. Les balises sont à valider avec la documentation remise au contrat. |
 | Moov Money | Demande « push » vers le téléphone, validation par code secret, puis consultation du statut. | `moov.py` : contrat REST générique. Chemins et champs sont en constantes à aligner sur la documentation Moov. |
 | Wave | Session Checkout, puis redirection vers l'application Wave, puis webhook signé `Wave-Signature`. | `wave.py` : conforme à l'API Checkout publique. |
-| Paiement à la livraison | Encaissé au passage de la commande à `delivered`. | `sandbox.py` |
+| Paiement à la livraison | Espèces remises au livreur LocalMarket, colis par colis (`cashDue` sur chaque sous-commande). Encaissement tracé au passage du colis à `delivered` ; paiement de la commande soldé quand tout est livré. | `sandbox.py` |
 | Carte | Désactivée (prévue). | — |
 
 **Modes de fonctionnement**
 
 - `PAYMENT_MODE=sandbox` (par défaut) simule les opérateurs :
   - l'OTP valide est `123456` ;
-  - un numéro qui se termine par `0000` simule un solde insuffisant.
+  - un numéro qui se termine par `0000` simule un solde insuffisant ;
+  - Wave renvoie un `redirectUrl` vers une caisse simulée servie par l'API (`GET /api/v1/payments/sandbox/wave/{reference}`, boutons « Payer » / « Annuler »), qui redirige ensuite vers `FRONTEND_URL/orders/{orderId}?payment=success|error` (selon le statut réel du paiement), comme le vrai Checkout. Elle accepte aussi les webhooks au format Wave natif. `API_PUBLIC_URL` doit pointer vers l'API.
+- ⚠️ **Jamais `PAYMENT_MODE=sandbox` sur une instance accessible au public** : la caisse Wave simulée n'a pas d'authentification, toute personne connaissant une référence de paiement pourrait le marquer payé.
 - `PAYMENT_MODE=live` active un opérateur seulement si **tous** ses identifiants sont renseignés (voir `.env.example`). Sinon, il apparaît « indisponible » dans le front.
 
 **Webhooks**
@@ -158,6 +160,15 @@ Chaque opérateur est un adaptateur indépendant (`app/modules/payments/provider
 - Route : `POST /api/v1/payments/webhooks/{provider}`.
 - Wave utilise sa signature native. Les autres opérateurs utilisent un HMAC-SHA256 dans `X-Signature` (`PAYMENT_WEBHOOK_SECRET`).
 - Le traitement est idempotent.
+
+**Argent et reversements**
+
+La plateforme encaisse tout (Wave, Orange Money, Moov, espèces remises au livreur LocalMarket) et reverse ensuite à chaque boutique sa part, commission déduite. Elle ne reverse que l'argent qu'elle a réellement reçu :
+
+- paiement électronique : le colis est reversable une fois livré ;
+- espèces : une fois livré **et** les espèces rendues par le livreur. L'admin enregistre la remise de caisse : `GET /api/v1/orders/cash-remittances/pending` liste les colis à remettre, `POST /api/v1/orders/cash-remittances` `{ "vendorOrderIds": [...] }` les marque remis.
+
+Les frais de livraison d'une commande en espèces sont encaissés avec le premier colis remis au client.
 
 **Réconciliation**
 

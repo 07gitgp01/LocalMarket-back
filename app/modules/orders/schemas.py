@@ -80,6 +80,12 @@ class VendorOrderOut(CamelModel):
     delivered_at: datetime | None
     cancelled_at: datetime | None
     cancel_reason: str | None
+    # Paiement à la livraison : montant à remettre au livreur pour ce colis (null sinon)
+    cash_due: int | None = None
+    cash_collected_by: str | None = None
+    cash_collected_amount: int | None = None
+    cash_collected_at: datetime | None = None
+    cash_remitted_at: datetime | None = None
     history: list[StatusHistoryOut]
 
 
@@ -127,7 +133,11 @@ class ShippingQuoteOut(CamelModel):
 
 # --- Reversements -------------------------------------------------------------
 class EarningsOut(CamelModel):
-    """Solde d'une boutique. Disponible = livré, payé par le client, pas encore reversé."""
+    """Solde d'une boutique. Disponible = livré, payé par le client, pas encore reversé.
+
+    La plateforme encaisse tout (Wave, Orange Money, espèces) et reverse la part du
+    vendeur, commission déduite.
+    """
 
     vendor_id: int
     commission_rate: float
@@ -142,6 +152,28 @@ class PayoutIn(CamelModel):
     vendor_id: int
     method: str = Field("mobile_money", max_length=30)
     note: str | None = Field(None, max_length=500)
+
+
+class CashRemittanceIn(CamelModel):
+    """Remise de caisse : colis dont le livreur a rendu les espèces à LocalMarket."""
+
+    vendor_order_ids: list[int] = Field(..., min_length=1, max_length=500)
+
+
+class CashRemittanceOut(CamelModel):
+    remitted: int
+    amount: int
+
+
+class CashToRemitOut(CamelModel):
+    vendor_order_id: int
+    number: str
+    order_id: int
+    order_number: str
+    vendor_id: int
+    shop_name: str | None = None
+    amount: int
+    collected_at: datetime
 
 
 class PayoutOut(CamelModel):

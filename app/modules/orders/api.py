@@ -20,6 +20,8 @@ class OrderPaymentInfo:
     payment_method: str
     payment_status: str
     status: str
+    # Montant réellement dû : total moins les sous-commandes annulées
+    amount_due: int = 0
 
 
 async def get_order_payment_info(session: AsyncSession, order_id: int) -> OrderPaymentInfo | None:
@@ -34,7 +36,17 @@ async def get_order_payment_info(session: AsyncSession, order_id: int) -> OrderP
         order.payment_method,
         order.payment_status,
         order.status,
+        order.total - sum(vo.subtotal for vo in order.vendor_orders if vo.status == "cancelled"),
     )
+
+
+async def set_payment_method(session: AsyncSession, order_id: int, method: str) -> None:
+    """Le client change de moyen de paiement avant de payer (ex. Wave → espèces)."""
+    order = await session.get(Order, order_id)
+    if order is not None and order.payment_status != "paid" and order.payment_method != method:
+        order.payment_method = method
+        if order.payment_status == "failed":
+            order.payment_status = "pending"
 
 
 async def has_purchased(session: AsyncSession, user_id: int, product_id: int) -> bool:

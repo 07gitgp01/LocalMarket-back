@@ -6,6 +6,7 @@ import re
 
 from PIL import Image
 
+from app.modules.media.service import THUMB_SIZE
 from scripts.demo_images import SIZES, DemoImages, render
 from scripts.seed import DATA_FILE
 
@@ -44,4 +45,7 @@ async def test_demo_images_are_stored_once_under_media():
     url = await images.url("avatar", "user-1", "Awa Ouédraogo")
     assert url == "/media/demo/avatar/user-1.webp"
     assert await images.url("avatar", "user-1", "Awa Ouédraogo") == url
-    assert images.count == 1 and list(storage.files) == ["demo/avatar/user-1.webp"]
+    assert images.count == 1
+    assert sorted(storage.files) == ["demo/avatar/user-1.webp", "demo/avatar/user-1_thumb.webp"]
+    thumb = Image.open(io.BytesIO(storage.files["demo/avatar/user-1_thumb.webp"]))
+    assert thumb.format == "WEBP" and thumb.size == (THUMB_SIZE, THUMB_SIZE)

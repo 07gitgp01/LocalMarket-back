@@ -11,8 +11,9 @@ import hashlib
 import io
 import textwrap
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+from app.modules.media.service import THUMB_SIZE
 from app.modules.media.storage import Storage, get_storage
 
 # Couleurs « terre et marché » : karité, mil, indigo, bissap, néré, savane…
@@ -53,8 +54,23 @@ def initials(label: str) -> str:
     return "".join(w[0] for w in words[:2]).upper() or "LM"
 
 
+def _webp(image: Image.Image) -> bytes:
+    buffer = io.BytesIO()
+    image.save(buffer, "WEBP", quality=80)
+    return buffer.getvalue()
+
+
 def render(kind: str, label: str, tint: str, variant: int = 0) -> bytes:
     """Dessine le visuel et renvoie un WebP."""
+    return _webp(draw_image(kind, label, tint, variant))
+
+
+def thumbnail(image: Image.Image) -> bytes:
+    """Miniature carrée, même recadrage que le module media (`<nom>_thumb.webp`)."""
+    return _webp(ImageOps.fit(image, (THUMB_SIZE, THUMB_SIZE), Image.Resampling.LANCZOS))
+
+
+def draw_image(kind: str, label: str, tint: str, variant: int = 0) -> Image.Image:
     width, height = SIZES[kind]
     dark, light = palette_for(tint)
     if variant % 2:
@@ -91,9 +107,7 @@ def render(kind: str, label: str, tint: str, variant: int = 0) -> bytes:
         (width / 2, height / 2), text, font=font, fill=(255, 255, 255), anchor="mm", align="center", spacing=8
     )
 
-    buffer = io.BytesIO()
-    image.save(buffer, "WEBP", quality=80)
-    return buffer.getvalue()
+    return image
 
 
 class DemoImages:
@@ -107,7 +121,9 @@ class DemoImages:
     async def url(self, kind: str, key: str, label: str, tint: str | None = None, variant: int = 0) -> str:
         storage_key = f"demo/{kind}/{key}.webp"
         if storage_key not in self._urls:
-            data = render(kind, label, tint or label, variant)
-            self._urls[storage_key] = await self.storage.save(storage_key, data, "image/webp")
+            image = draw_image(kind, label, tint or label, variant)
+            self._urls[storage_key] = await self.storage.save(storage_key, _webp(image), "image/webp")
+            # Le front demande `<nom>_thumb.webp`, comme pour une image téléversée
+            await self.storage.save(f"demo/{kind}/{key}_thumb.webp", thumbnail(image), "image/webp")
             self.count += 1
         return self._urls[storage_key]

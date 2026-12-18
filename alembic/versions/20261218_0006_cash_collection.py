@@ -1,6 +1,7 @@
 """cash collection
 
-Paiement à la livraison : qui a encaissé les espèces de chaque colis, et combien.
+Paiement à la livraison : qui a encaissé les espèces de chaque colis, combien,
+et quand le livreur les a remises à LocalMarket.
 
 Revision ID: 0006_cash_collection
 Revises: 0005_vendor_orders
@@ -25,9 +26,13 @@ def upgrade() -> None:
     op.add_column("vendor_orders", sa.Column("cash_collected_by", sa.String(length=20), nullable=True))
     op.add_column("vendor_orders", sa.Column("cash_collected_amount", sa.Integer(), nullable=True))
     op.add_column("vendor_orders", sa.Column("cash_collected_at", sa.DateTime(timezone=True), nullable=True))
+    op.add_column("vendor_orders", sa.Column("cash_remitted_at", sa.DateTime(timezone=True), nullable=True))
+    op.add_column("vendor_orders", sa.Column("cash_remitted_by", sa.BigInteger(), nullable=True))
 
 
 def downgrade() -> None:
+    op.drop_column("vendor_orders", "cash_remitted_by")
+    op.drop_column("vendor_orders", "cash_remitted_at")
     op.drop_column("vendor_orders", "cash_collected_at")
     op.drop_column("vendor_orders", "cash_collected_amount")
     op.drop_column("vendor_orders", "cash_collected_by")

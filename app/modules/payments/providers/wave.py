@@ -16,7 +16,13 @@ import time
 import httpx
 
 from app.core.exceptions import UnauthorizedError
-from app.modules.payments.providers.base import MethodInfo, ProviderError, ProviderResult, WebhookResult
+from app.modules.payments.providers.base import (
+    MethodInfo,
+    ProviderError,
+    ProviderResult,
+    WebhookResult,
+    frontend_return_url,
+)
 
 WEBHOOK_TOLERANCE_SECONDS = 300
 
@@ -28,7 +34,7 @@ class WaveCheckoutProvider:
         *,
         api_key: str,
         webhook_secret: str,
-        success_url: str,
+        success_url: str,  # peut contenir {order_id}
         error_url: str,
         base_url: str = "https://api.wave.com",
         http: httpx.AsyncClient | None = None,
@@ -59,7 +65,9 @@ class WaveCheckoutProvider:
             raise ProviderError(f"Wave a refusé la demande ({response.status_code})")
         return response.json()
 
-    async def initiate(self, *, reference: str, amount: int, phone_number: str | None) -> ProviderResult:
+    async def initiate(
+        self, *, reference: str, amount: int, phone_number: str | None, order_id: int | None = None
+    ) -> ProviderResult:
         session = await self._request(
             "POST",
             "/v1/checkout/sessions",
@@ -67,8 +75,9 @@ class WaveCheckoutProvider:
                 "amount": str(amount),
                 "currency": "XOF",
                 "client_reference": reference,
-                "success_url": self.success_url,
-                "error_url": self.error_url,
+                # Retour sur LA commande payée (gabarits `{order_id}`, URL fixée par session)
+                "success_url": frontend_return_url(self.success_url, order_id),
+                "error_url": frontend_return_url(self.error_url, order_id),
             },
         )
         return ProviderResult(

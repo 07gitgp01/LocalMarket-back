@@ -49,7 +49,9 @@ class MethodInfo:
 class PaymentProvider(Protocol):
     info: MethodInfo
 
-    async def initiate(self, *, reference: str, amount: int, phone_number: str | None) -> ProviderResult: ...
+    async def initiate(
+        self, *, reference: str, amount: int, phone_number: str | None, order_id: int | None = None
+    ) -> ProviderResult: ...
 
     async def confirm(
         self, *, reference: str, amount: int, phone_number: str | None, provider_reference: str | None, otp: str | None
@@ -74,6 +76,13 @@ class ProviderError(BusinessRuleError):
     """Erreur de communication avec l'opérateur (réseau, réponse inattendue)."""
 
     code = "provider_error"
+
+
+def frontend_return_url(template: str, order_id: int | None) -> str:
+    """`{FRONTEND_URL}/orders/{order_id}?payment=…` ; sans commande connue, retour à la liste."""
+    if order_id is None:
+        return template.replace("/{order_id}", "")
+    return template.replace("{order_id}", str(order_id))
 
 
 def normalize_msisdn(phone: str, country_code: str = "226") -> str:

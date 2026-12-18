@@ -151,7 +151,8 @@ Chaque opérateur est un adaptateur indépendant (`app/modules/payments/provider
 - `PAYMENT_MODE=sandbox` (par défaut) simule les opérateurs :
   - l'OTP valide est `123456` ;
   - un numéro qui se termine par `0000` simule un solde insuffisant ;
-  - Wave renvoie un `redirectUrl` vers une caisse simulée servie par l'API (`GET /api/v1/payments/sandbox/wave/{reference}`, boutons « Payer » / « Annuler »), qui redirige ensuite vers `FRONTEND_URL/orders?payment=success|error`, comme le vrai Checkout. Elle accepte aussi les webhooks au format Wave natif. `API_PUBLIC_URL` doit pointer vers l'API.
+  - Wave renvoie un `redirectUrl` vers une caisse simulée servie par l'API (`GET /api/v1/payments/sandbox/wave/{reference}`, boutons « Payer » / « Annuler »), qui redirige ensuite vers `FRONTEND_URL/orders/{orderId}?payment=success|error` (selon le statut réel du paiement), comme le vrai Checkout. Elle accepte aussi les webhooks au format Wave natif. `API_PUBLIC_URL` doit pointer vers l'API.
+- ⚠️ **Jamais `PAYMENT_MODE=sandbox` sur une instance accessible au public** : la caisse Wave simulée n'a pas d'authentification, toute personne connaissant une référence de paiement pourrait le marquer payé.
 - `PAYMENT_MODE=live` active un opérateur seulement si **tous** ses identifiants sont renseignés (voir `.env.example`). Sinon, il apparaît « indisponible » dans le front.
 
 **Webhooks**
@@ -162,7 +163,12 @@ Chaque opérateur est un adaptateur indépendant (`app/modules/payments/provider
 
 **Argent et reversements**
 
-La plateforme encaisse tout (Wave, Orange Money, Moov, espèces remises au livreur LocalMarket) et reverse ensuite à chaque boutique sa part, commission déduite. Une sous-commande devient reversable dès qu'elle est livrée et que son argent est encaissé, sans attendre les autres colis de la commande.
+La plateforme encaisse tout (Wave, Orange Money, Moov, espèces remises au livreur LocalMarket) et reverse ensuite à chaque boutique sa part, commission déduite. Elle ne reverse que l'argent qu'elle a réellement reçu :
+
+- paiement électronique : le colis est reversable une fois livré ;
+- espèces : une fois livré **et** les espèces rendues par le livreur. L'admin enregistre la remise de caisse : `GET /api/v1/orders/cash-remittances/pending` liste les colis à remettre, `POST /api/v1/orders/cash-remittances` `{ "vendorOrderIds": [...] }` les marque remis.
+
+Les frais de livraison d'une commande en espèces sont encaissés avec le premier colis remis au client.
 
 **Réconciliation**
 

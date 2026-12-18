@@ -82,8 +82,8 @@ def _live_wave() -> PaymentProvider:
         api_key=settings.WAVE_API_KEY,
         webhook_secret=settings.WAVE_WEBHOOK_SECRET,
         base_url=settings.WAVE_API_URL or "https://api.wave.com",
-        success_url=f"{settings.FRONTEND_URL}/orders?payment=success",
-        error_url=f"{settings.FRONTEND_URL}/orders?payment=error",
+        success_url=f"{settings.FRONTEND_URL}/orders/{{order_id}}?payment=success",
+        error_url=f"{settings.FRONTEND_URL}/orders/{{order_id}}?payment=error",
     )
 
 

@@ -29,7 +29,9 @@ class SandboxMobileMoney:
         self.info = info
         self.ussd = ussd
 
-    async def initiate(self, *, reference: str, amount: int, phone_number: str | None) -> ProviderResult:
+    async def initiate(
+        self, *, reference: str, amount: int, phone_number: str | None, order_id: int | None = None
+    ) -> ProviderResult:
         if not phone_number:
             raise BusinessRuleError("Numéro de téléphone requis pour ce moyen de paiement")
         provider_ref = f"SBX-{self.info.code[:3].upper()}-{secrets.token_hex(5).upper()}"
@@ -71,9 +73,11 @@ class SandboxWave(SandboxMobileMoney):
     def __init__(self, info: MethodInfo) -> None:
         super().__init__(info)
 
-    async def initiate(self, *, reference: str, amount: int, phone_number: str | None) -> ProviderResult:
+    async def initiate(
+        self, *, reference: str, amount: int, phone_number: str | None, order_id: int | None = None
+    ) -> ProviderResult:
         if phone_number and phone_number.replace(" ", "").endswith("0000"):
-            return await super().initiate(reference=reference, amount=amount, phone_number=phone_number)
+            return await super().initiate(reference=reference, amount=amount, phone_number=phone_number)  # échec simulé
         provider_ref = f"SBX-WAV-{secrets.token_hex(5).upper()}"
         path = SANDBOX_WAVE_PATH.format(reference=reference)
         return ProviderResult(
@@ -107,7 +111,9 @@ class CashOnDelivery:
         "Payez en espèces ou par mobile money au livreur.",
     )
 
-    async def initiate(self, *, reference: str, amount: int, phone_number: str | None) -> ProviderResult:
+    async def initiate(
+        self, *, reference: str, amount: int, phone_number: str | None, order_id: int | None = None
+    ) -> ProviderResult:
         return ProviderResult("pending", instructions="Préparez le montant exact pour le livreur.")
 
     async def confirm(self, **_) -> ProviderResult:

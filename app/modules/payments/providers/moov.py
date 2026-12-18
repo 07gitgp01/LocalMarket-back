@@ -54,7 +54,9 @@ class MoovMoneyProvider:
             raise ProviderError(f"Moov Money a refusé la demande ({response.status_code})")
         return response.json()
 
-    async def initiate(self, *, reference: str, amount: int, phone_number: str | None) -> ProviderResult:
+    async def initiate(
+        self, *, reference: str, amount: int, phone_number: str | None, order_id: int | None = None
+    ) -> ProviderResult:
         if not phone_number:
             raise ProviderError("Numéro Moov Money requis")
         data = await self._call(

@@ -114,5 +114,9 @@ async def sandbox_wave_complete(
         await service.handle_webhook(reference, "succeeded", payment.provider_reference, None)
     else:
         await service.handle_webhook(reference, "failed", payment.provider_reference, "Paiement Wave annulé")
-    result = "success" if outcome == "succeeded" else "error"
-    return RedirectResponse(f"{settings.FRONTEND_URL}/orders?payment={result}", status_code=status.HTTP_303_SEE_OTHER)
+    # Selon le statut RÉEL : « Annuler » dans un vieil onglet ne doit pas annoncer un échec si c'est payé.
+    payment = await service.get_by_reference(reference)
+    result = "success" if payment.status == "succeeded" else "error"
+    return RedirectResponse(
+        f"{settings.FRONTEND_URL}/orders/{payment.order_id}?payment={result}", status_code=status.HTTP_303_SEE_OTHER
+    )

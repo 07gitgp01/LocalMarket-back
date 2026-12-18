@@ -64,7 +64,7 @@ class PaymentService:
         self.session.add(payment)
         await self.session.flush()
         result = await provider.initiate(
-            reference=payment.reference, amount=payment.amount, phone_number=data.phone_number
+            reference=payment.reference, amount=payment.amount, phone_number=data.phone_number, order_id=order.id
         )
         return await self._apply_result(payment, result)
 

@@ -117,6 +117,9 @@ class VendorOrder(TimestampMixin, Base):
     cash_collected_by: Mapped[str | None] = mapped_column(String(20))  # platform (livreur LocalMarket)
     cash_collected_amount: Mapped[int | None] = mapped_column(Integer)
     cash_collected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Remise de caisse : le livreur a rendu ces espèces à LocalMarket (condition du reversement)
+    cash_remitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    cash_remitted_by: Mapped[int | None] = mapped_column(BigInteger)
 
     order: Mapped[Order] = relationship(back_populates="vendor_orders")
     items: Mapped[list[OrderItem]] = relationship(

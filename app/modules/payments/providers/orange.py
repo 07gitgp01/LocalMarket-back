@@ -39,7 +39,9 @@ class OrangeMoneyBFProvider:
         self.api_password = api_password
         self._http = http
 
-    async def initiate(self, *, reference: str, amount: int, phone_number: str | None) -> ProviderResult:
+    async def initiate(
+        self, *, reference: str, amount: int, phone_number: str | None, order_id: int | None = None
+    ) -> ProviderResult:
         if not phone_number:
             raise ProviderError("Numéro Orange Money requis")
         # Aucun appel à ce stade : l'OTP est généré par le client via USSD.

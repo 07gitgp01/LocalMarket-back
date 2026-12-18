@@ -83,14 +83,29 @@ def split_into_vendor_orders(order: Order, commission_rate: float, status: str =
 
 
 def cash_due(order: Order, vo: VendorOrder) -> int | None:
-    """Espèces à remettre pour un colis : son sous-total, plus les frais de livraison
-    sur le premier colis non annulé de la commande. None si rien à encaisser."""
+    """Espèces à remettre au livreur pour un colis, None si rien à encaisser.
+
+    Sous-total du colis, plus les frais de livraison sur UN seul colis : le premier
+    remis (à la livraison) ; avant toute remise, celui qui est le plus avancé.
+    Ainsi les frais sont toujours encaissés, même si un autre colis est annulé ensuite.
+    """
     if order.payment_method != "cash_on_delivery" or order.payment_status == "paid" or vo.status in CLOSED:
         return None
     if vo.cash_collected_at is not None:
         return None
-    first_active = next((s for s in order.vendor_orders if s.status not in CLOSED), None)
-    return vo.subtotal + (order.shipping_cost if first_active is vo else 0)
+    if any(s.cash_collected_at is not None for s in order.vendor_orders):
+        return vo.subtotal  # frais déjà encaissés avec un autre colis
+    active = [s for s in order.vendor_orders if s.status not in CLOSED]
+    carrier = max(active, key=lambda s: (PROGRESS.index(s.status), -s.id))
+    return vo.subtotal + (order.shipping_cost if carrier is vo else 0)
+
+
+def _cash_due_on_delivery(order: Order, vo: VendorOrder) -> int | None:
+    """Au moment de la remise : le premier colis livré emporte les frais de livraison."""
+    due = cash_due(order, vo)
+    if due is None or any(s.cash_collected_at is not None for s in order.vendor_orders):
+        return due
+    return vo.subtotal + order.shipping_cost
 
 
 def derive_status(statuses: list[str]) -> str:
@@ -336,7 +351,7 @@ class OrderService:
         if new_status == "shipped":
             vo.shipped_at = now
         elif new_status == "delivered":
-            if (amount := cash_due(order, vo)) is not None:
+            if (amount := _cash_due_on_delivery(order, vo)) is not None:
                 # Remise du colis contre espèces, au livreur LocalMarket : la plateforme
                 # garde l'argent puis reverse au vendeur sa part, commission déduite.
                 vo.cash_collected_by = "platform"

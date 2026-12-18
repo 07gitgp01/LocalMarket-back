@@ -85,6 +85,7 @@ class VendorOrderOut(CamelModel):
     cash_collected_by: str | None = None
     cash_collected_amount: int | None = None
     cash_collected_at: datetime | None = None
+    cash_remitted_at: datetime | None = None
     history: list[StatusHistoryOut]
 
 
@@ -151,6 +152,28 @@ class PayoutIn(CamelModel):
     vendor_id: int
     method: str = Field("mobile_money", max_length=30)
     note: str | None = Field(None, max_length=500)
+
+
+class CashRemittanceIn(CamelModel):
+    """Remise de caisse : colis dont le livreur a rendu les espèces à LocalMarket."""
+
+    vendor_order_ids: list[int] = Field(..., min_length=1, max_length=500)
+
+
+class CashRemittanceOut(CamelModel):
+    remitted: int
+    amount: int
+
+
+class CashToRemitOut(CamelModel):
+    vendor_order_id: int
+    number: str
+    order_id: int
+    order_number: str
+    vendor_id: int
+    shop_name: str | None = None
+    amount: int
+    collected_at: datetime
 
 
 class PayoutOut(CamelModel):

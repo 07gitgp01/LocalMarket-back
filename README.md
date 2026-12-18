@@ -36,7 +36,7 @@ python -m venv .venv && .venv/Scripts/activate      # Windows (sous Linux : sour
 pip install -r requirements-dev.txt
 cp .env.example .env                                 # puis adapter DATABASE_URL
 alembic upgrade head
-python -m scripts.seed                               # données de démo (facultatif)
+python -m scripts.seed                               # données de démo (facultatif) ; images générées dans le stockage media, aucune ressource externe
 uvicorn app.main:app --reload
 ```
 

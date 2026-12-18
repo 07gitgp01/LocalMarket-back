@@ -5,6 +5,8 @@ Usage :
     python -m scripts.seed --reset    # vide les tables puis recharge
 
 Tous les comptes de démo ont le mot de passe DEMO_PASSWORD (Password123!).
+Les images (avatars, logos, bannières, catégories, produits) sont générées et
+enregistrées dans le stockage media : aucune ressource externe (cf. demo_images).
 """
 
 import argparse
@@ -30,6 +32,7 @@ from app.modules.registry import import_models
 from app.modules.reviews.models import Review
 from app.modules.users.models import Address, User
 from app.modules.vendors.models import Vendor
+from scripts.demo_images import DemoImages
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "seeds" / "demo_data.json"
 DEMO_PASSWORD = "Password123!"
@@ -78,6 +81,7 @@ async def seed(reset: bool) -> None:
             return
 
         password_hash = hash_password(DEMO_PASSWORD)
+        images = DemoImages()
 
         regions = {r["id"]: r for r in data["regions"]}
         region_by_name = {r["name"].lower(): r["id"] for r in data["regions"]}
@@ -108,7 +112,9 @@ async def seed(reset: bool) -> None:
                 phone=u.get("phone", ""),
                 role=u.get("role", "customer"),
                 status=u.get("status", "active"),
-                avatar=u.get("avatar"),
+                avatar=await images.url(
+                    "avatar", f"user-{u['id']}", f"{u['firstName']} {u['lastName']}", tint=u["email"]
+                ),
                 created_at=_dt(u["createdAt"]),
             )
             addr = u.get("address") or {}
@@ -137,7 +143,7 @@ async def seed(reset: bool) -> None:
                     slug=c.get("slug") or slugify(c["name"]),
                     description=c.get("description", ""),
                     icon=c.get("icon", ""),
-                    image=c.get("image"),
+                    image=await images.url("category", c.get("slug") or slugify(c["name"]), c["name"]),
                     position=c.get("order", 0),
                     is_active=c.get("isActive", True),
                 )
@@ -155,8 +161,8 @@ async def seed(reset: bool) -> None:
                     shop_name=v["shopName"],
                     slug=slugify(v["shopName"]),
                     description=v.get("description", ""),
-                    logo=v.get("logo"),
-                    banner=v.get("banner"),
+                    logo=await images.url("logo", f"vendor-{v['id']}", v["shopName"], tint=v.get("category")),
+                    banner=await images.url("banner", f"vendor-{v['id']}", v["shopName"], tint=v.get("category")),
                     category=v.get("category", ""),
                     status=v.get("status", "active"),
                     verified=v.get("verified", False),
@@ -194,7 +200,10 @@ async def seed(reset: bool) -> None:
                 price=int(p["price"]),
                 compare_at_price=int(p["compareAtPrice"]) if p.get("compareAtPrice") else None,
                 unit=p.get("unit", "pièce"),
-                images=p.get("images", []),
+                images=[
+                    await images.url("product", f"{p['slug']}-{n}", p["name"], tint=p["category"], variant=n)
+                    for n in (1, 2)
+                ],
                 stock=p.get("stock", 0),
                 min_order=p.get("minOrder", 1),
                 max_order=p.get("maxOrder"),
@@ -221,7 +230,7 @@ async def seed(reset: bool) -> None:
                         vendor_id=it["vendorId"],
                         name=it["name"],
                         unit=product.get("unit", "pièce"),
-                        image=(product.get("images") or [None])[0],
+                        image=(product_rows[product["id"]].images or [None])[0] if product else None,
                         price=int(it["price"]),
                         quantity=it["quantity"],
                         total=int(it["total"]),
@@ -336,6 +345,7 @@ async def seed(reset: bool) -> None:
         await session.commit()
 
     await _reset_sequences()
+    print(f"Images de démo générées : {images.count}.")
     print(f"Données de démo chargées. Mot de passe de tous les comptes : {DEMO_PASSWORD}")
 
 

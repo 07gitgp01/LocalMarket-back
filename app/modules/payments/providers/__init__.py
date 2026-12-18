@@ -18,7 +18,12 @@ from app.modules.payments.providers.base import (
 )
 from app.modules.payments.providers.moov import MoovMoneyProvider
 from app.modules.payments.providers.orange import OrangeMoneyBFProvider
-from app.modules.payments.providers.sandbox import CashOnDelivery, NotConfiguredProvider, SandboxMobileMoney
+from app.modules.payments.providers.sandbox import (
+    CashOnDelivery,
+    NotConfiguredProvider,
+    SandboxMobileMoney,
+    SandboxWave,
+)
 from app.modules.payments.providers.wave import WaveCheckoutProvider
 
 __all__ = [
@@ -41,7 +46,7 @@ MOOV = MethodInfo(
     "moov_money", "Moov Money", "mobile_money", True, False, True, "Validez la demande reçue sur votre téléphone."
 )
 WAVE = MethodInfo(
-    "wave", "Wave", "mobile_money", True, False, True, "Validez la demande de paiement dans l'application Wave."
+    "wave", "Wave", "mobile_money", False, False, True, "Validez la demande de paiement dans l'application Wave."
 )
 CARD = MethodInfo("card", "Carte bancaire", "card", False, False, False, "Bientôt disponible.")
 
@@ -86,9 +91,10 @@ def build_registry() -> dict[str, PaymentProvider]:
     if settings.PAYMENT_MODE == "sandbox":
         mobile: dict[str, PaymentProvider] = {
             "orange_money": SandboxMobileMoney(ORANGE, "*144*4*6*{amount}#"),
-            # Moov et Wave : flux « validez sur votre téléphone puis confirmez »
+            # Moov : flux « validez sur votre téléphone puis confirmez »
             "moov_money": SandboxMobileMoney(MOOV),
-            "wave": SandboxMobileMoney(WAVE),
+            # Wave : redirection vers une caisse simulée, comme le vrai Checkout
+            "wave": SandboxWave(WAVE),
         }
     else:
         mobile = {"orange_money": _live_orange(), "moov_money": _live_moov(), "wave": _live_wave()}

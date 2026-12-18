@@ -113,6 +113,10 @@ class VendorOrder(TimestampMixin, Base):
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     cancel_reason: Mapped[str | None] = mapped_column(String(500))
+    # Paiement à la livraison : espèces remises par le client pour CE colis
+    cash_collected_by: Mapped[str | None] = mapped_column(String(20))  # platform (livreur LocalMarket)
+    cash_collected_amount: Mapped[int | None] = mapped_column(Integer)
+    cash_collected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     order: Mapped[Order] = relationship(back_populates="vendor_orders")
     items: Mapped[list[OrderItem]] = relationship(

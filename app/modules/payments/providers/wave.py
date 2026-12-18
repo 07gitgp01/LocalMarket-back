@@ -100,20 +100,31 @@ class WaveCheckoutProvider:
         )
 
     def parse_webhook(self, headers: dict[str, str], body: bytes) -> WebhookResult:
-        header = headers.get("wave-signature", "")
-        parts = dict(item.split("=", 1) for item in header.split(",") if "=" in item)
-        timestamp, signatures = parts.get("t", ""), [v for k, v in parts.items() if k.startswith("v1")]
-        expected = hmac.new(self.webhook_secret.encode(), timestamp.encode() + body, hashlib.sha256).hexdigest()
-        if not timestamp or not any(hmac.compare_digest(expected, s) for s in signatures):
-            raise UnauthorizedError("Signature Wave invalide", code="invalid_signature")
-        if abs(time.time() - int(timestamp)) > WEBHOOK_TOLERANCE_SECONDS:
-            raise UnauthorizedError("Notification Wave trop ancienne", code="invalid_signature")
-        event = json.loads(body)
-        data = event.get("data", {})
-        succeeded = event.get("type") == "checkout.session.completed" and data.get("payment_status") == "succeeded"
-        return WebhookResult(
-            reference=data.get("client_reference", ""),
-            status="succeeded" if succeeded else "failed",
-            provider_reference=data.get("transaction_id") or data.get("id"),
-            reason=None if succeeded else f"Wave : {event.get('type')}",
-        )
+        return parse_wave_webhook(self.webhook_secret, headers, body)
+
+
+def sign_wave_webhook(secret: str, body: bytes, timestamp: int | None = None) -> str:
+    """Construit l'en-tête `Wave-Signature` (utilisé par la caisse simulée et les tests)."""
+    ts = str(timestamp if timestamp is not None else int(time.time()))
+    digest = hmac.new(secret.encode(), ts.encode() + body, hashlib.sha256).hexdigest()
+    return f"t={ts},v1={digest}"
+
+
+def parse_wave_webhook(secret: str, headers: dict[str, str], body: bytes) -> WebhookResult:
+    header = headers.get("wave-signature", "")
+    parts = dict(item.split("=", 1) for item in header.split(",") if "=" in item)
+    timestamp, signatures = parts.get("t", ""), [v for k, v in parts.items() if k.startswith("v1")]
+    expected = hmac.new(secret.encode(), timestamp.encode() + body, hashlib.sha256).hexdigest()
+    if not timestamp or not any(hmac.compare_digest(expected, s) for s in signatures):
+        raise UnauthorizedError("Signature Wave invalide", code="invalid_signature")
+    if abs(time.time() - int(timestamp)) > WEBHOOK_TOLERANCE_SECONDS:
+        raise UnauthorizedError("Notification Wave trop ancienne", code="invalid_signature")
+    event = json.loads(body)
+    data = event.get("data", {})
+    succeeded = event.get("type") == "checkout.session.completed" and data.get("payment_status") == "succeeded"
+    return WebhookResult(
+        reference=data.get("client_reference", ""),
+        status="succeeded" if succeeded else "failed",
+        provider_reference=data.get("transaction_id") or data.get("id"),
+        reason=None if succeeded else f"Wave : {event.get('type')}",
+    )

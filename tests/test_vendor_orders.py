@@ -140,8 +140,10 @@ async def test_earnings_and_payouts(client, world):
     assert earnings["pending"] == 1840 and earnings["available"] == 0 and earnings["commissionRate"] == 0.08
 
     await _advance(client, seller, order["id"], "confirmed", "shipped", "delivered")
-    # Paiement à la livraison : la commande n'est encaissée qu'une fois tout livré
-    assert (await client.get("/orders/vendor/earnings", headers=seller)).json()["available"] == 0
+    # Paiement à la livraison : le livreur LocalMarket a encaissé CE colis, la boutique est reversable
+    # sans attendre les autres colis de la commande (pas encore « payée » côté client).
+    assert (await client.get("/orders/vendor/earnings", headers=seller)).json()["available"] == 1840
+    assert (await client.get(f"/orders/{order['id']}", headers=customer)).json()["paymentStatus"] == "pending"
     await _advance(client, seller2, order["id"], "confirmed", "shipped", "delivered")
 
     earnings = (await client.get("/orders/vendor/earnings", headers=seller)).json()

@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     PASSWORD_RESET_EXPIRE_MINUTES: int = 30
     # URL publique du front (liens dans les e-mails)
     FRONTEND_URL: str = "http://localhost:8080"
+    # URL publique de l'API (pages servies par l'API, ex. caisse Wave simulée)
+    API_PUBLIC_URL: str = "http://localhost:8000"
     # Liste séparée par des virgules (NoDecode : pas d'interprétation JSON implicite).
     CORS_ORIGINS: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["http://localhost:4200"])
 

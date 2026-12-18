@@ -1,7 +1,10 @@
 """Soldes et reversements aux boutiques.
 
-Une sous-commande devient reversable quand elle est livrée ET que le client a
-payé (mobile money, ou espèces encaissées à la livraison). Un reversement
+La plateforme encaisse tous les paiements (Wave, Orange Money, espèces remises
+au livreur LocalMarket) et reverse ensuite à chaque boutique sa part, commission
+déduite. Une sous-commande devient reversable quand elle est livrée ET que son
+argent est encaissé : commande payée, ou espèces de CE colis remises au livreur
+(sans attendre les autres colis de la commande). Un reversement
 regroupe toutes les sous-commandes reversables d'une boutique et fige leur
 `payout_id` : impossible de reverser deux fois la même vente.
 """
@@ -11,7 +14,7 @@ from __future__ import annotations
 import secrets
 from datetime import UTC, datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -22,12 +25,14 @@ from app.modules.orders import events
 from app.modules.orders.models import Order, VendorOrder, VendorPayout
 from app.modules.vendors import api as vendors_api
 
+CASHED_IN = or_(Order.payment_status == "paid", VendorOrder.cash_collected_at.is_not(None))
+
 
 def _eligible(vendor_id: int | None = None):
     stmt = (
         select(VendorOrder)
         .join(Order, Order.id == VendorOrder.order_id)
-        .where(VendorOrder.status == "delivered", VendorOrder.payout_id.is_(None), Order.payment_status == "paid")
+        .where(VendorOrder.status == "delivered", VendorOrder.payout_id.is_(None), CASHED_IN)
     )
     if vendor_id is not None:
         stmt = stmt.where(VendorOrder.vendor_id == vendor_id)
@@ -74,9 +79,7 @@ class PayoutService:
             await self.session.execute(
                 select(VendorOrder.vendor_id, func.sum(VendorOrder.payout_amount), func.count())
                 .join(Order, Order.id == VendorOrder.order_id)
-                .where(
-                    VendorOrder.status == "delivered", VendorOrder.payout_id.is_(None), Order.payment_status == "paid"
-                )
+                .where(VendorOrder.status == "delivered", VendorOrder.payout_id.is_(None), CASHED_IN)
                 .group_by(VendorOrder.vendor_id)
                 .order_by(func.sum(VendorOrder.payout_amount).desc())
             )

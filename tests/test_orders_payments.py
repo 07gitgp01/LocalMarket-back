@@ -187,7 +187,9 @@ async def test_payment_failure_and_ownership(client, world):
         "/payments", headers=customer, json={"orderId": order["id"], "phoneNumber": "+226 70 00 0000"}
     )
     assert poor.json()["status"] == "failed" and "insuffisant" in poor.json()["failureReason"]
-    missing_phone = await client.post("/payments", headers=customer, json={"orderId": order["id"]})
+    missing_phone = await client.post(
+        "/payments", headers=customer, json={"orderId": order["id"], "method": "moov_money"}
+    )
     assert missing_phone.status_code == 422
 
 

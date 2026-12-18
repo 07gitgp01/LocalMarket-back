@@ -82,6 +82,17 @@ def split_into_vendor_orders(order: Order, commission_rate: float, status: str =
         order.vendor_orders.append(sub)
 
 
+def cash_due(order: Order, vo: VendorOrder) -> int | None:
+    """Espèces à remettre pour un colis : son sous-total, plus les frais de livraison
+    sur le premier colis non annulé de la commande. None si rien à encaisser."""
+    if order.payment_method != "cash_on_delivery" or order.payment_status == "paid" or vo.status in CLOSED:
+        return None
+    if vo.cash_collected_at is not None:
+        return None
+    first_active = next((s for s in order.vendor_orders if s.status not in CLOSED), None)
+    return vo.subtotal + (order.shipping_cost if first_active is vo else 0)
+
+
 def derive_status(statuses: list[str]) -> str:
     """Statut client = avancement de la sous-commande active la plus en retard."""
     if statuses and all(s == "refunded" for s in statuses):
@@ -232,7 +243,9 @@ class OrderService:
         if shops is None:
             shops = await self._shop_names([order])
         subs = [
-            VendorOrderOut.model_validate(vo).model_copy(update={"shop_name": shops.get(vo.vendor_id)})
+            VendorOrderOut.model_validate(vo).model_copy(
+                update={"shop_name": shops.get(vo.vendor_id), "cash_due": cash_due(order, vo)}
+            )
             for vo in order.vendor_orders
         ]
         if vendor_id is not None:
@@ -323,6 +336,12 @@ class OrderService:
         if new_status == "shipped":
             vo.shipped_at = now
         elif new_status == "delivered":
+            if (amount := cash_due(order, vo)) is not None:
+                # Remise du colis contre espèces, au livreur LocalMarket : la plateforme
+                # garde l'argent puis reverse au vendeur sa part, commission déduite.
+                vo.cash_collected_by = "platform"
+                vo.cash_collected_amount = amount
+                vo.cash_collected_at = now
             vo.delivered_at = now
         elif new_status == "cancelled":
             vo.cancelled_at, vo.cancel_reason = now, note

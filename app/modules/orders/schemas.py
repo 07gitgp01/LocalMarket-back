@@ -80,6 +80,11 @@ class VendorOrderOut(CamelModel):
     delivered_at: datetime | None
     cancelled_at: datetime | None
     cancel_reason: str | None
+    # Paiement à la livraison : montant à remettre au livreur pour ce colis (null sinon)
+    cash_due: int | None = None
+    cash_collected_by: str | None = None
+    cash_collected_amount: int | None = None
+    cash_collected_at: datetime | None = None
     history: list[StatusHistoryOut]
 
 
@@ -127,7 +132,11 @@ class ShippingQuoteOut(CamelModel):
 
 # --- Reversements -------------------------------------------------------------
 class EarningsOut(CamelModel):
-    """Solde d'une boutique. Disponible = livré, payé par le client, pas encore reversé."""
+    """Solde d'une boutique. Disponible = livré, payé par le client, pas encore reversé.
+
+    La plateforme encaisse tout (Wave, Orange Money, espèces) et reverse la part du
+    vendeur, commission déduite.
+    """
 
     vendor_id: int
     commission_rate: float

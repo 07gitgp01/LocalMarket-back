@@ -49,12 +49,16 @@ class PaymentService:
 
         method = data.method or order.payment_method
         provider = get_provider(method)
+        if not provider.info.enabled:
+            raise BusinessRuleError(f"{provider.info.label} n'est pas encore disponible", code="payment_unavailable")
+        if method != order.payment_method:
+            await orders_api.set_payment_method(self.session, order.id, method)
         payment = Payment(
             reference=_reference(),
             order_id=order.id,
             user_id=order.user_id,
             method=method,
-            amount=order.total,
+            amount=order.amount_due,
             phone_number=data.phone_number,
         )
         self.session.add(payment)
@@ -88,6 +92,12 @@ class PaymentService:
             select(Payment).where(Payment.order_id == order_id).order_by(Payment.id.desc())
         )
         return [self._out(p) for p in rows]
+
+    async def get_by_reference(self, reference: str) -> Payment:
+        payment = await self.session.scalar(select(Payment).where(Payment.reference == reference))
+        if payment is None:
+            raise NotFoundError("Paiement introuvable")
+        return payment
 
     async def handle_webhook(
         self, reference: str, status: str, provider_reference: str | None, reason: str | None
@@ -152,15 +162,20 @@ class PaymentService:
         if order is None or order.payment_status == "paid":
             return
         payment = await self.session.scalar(
-            select(Payment).where(Payment.order_id == order_id, Payment.method == "cash_on_delivery")
+            select(Payment)
+            .where(Payment.order_id == order_id, Payment.method == "cash_on_delivery")
+            .order_by(Payment.id.desc())
+            .limit(1)
         )
-        if payment is None:
+        if payment is not None:
+            payment.amount = order.amount_due
+        else:
             payment = Payment(
                 reference=_reference(),
                 order_id=order.id,
                 user_id=order.user_id,
                 method="cash_on_delivery",
-                amount=order.total,
+                amount=order.amount_due,
             )
             self.session.add(payment)
             await self.session.flush()

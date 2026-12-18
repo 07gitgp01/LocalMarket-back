@@ -143,14 +143,15 @@ Chaque opérateur est un adaptateur indépendant (`app/modules/payments/provider
 | Orange Money BF | Le client compose `*144*4*6*montant#`, reçoit un OTP et le saisit. L'API marchande répond immédiatement. | `orange.py` : XML OMPREQ. Les balises sont à valider avec la documentation remise au contrat. |
 | Moov Money | Demande « push » vers le téléphone, validation par code secret, puis consultation du statut. | `moov.py` : contrat REST générique. Chemins et champs sont en constantes à aligner sur la documentation Moov. |
 | Wave | Session Checkout, puis redirection vers l'application Wave, puis webhook signé `Wave-Signature`. | `wave.py` : conforme à l'API Checkout publique. |
-| Paiement à la livraison | Encaissé au passage de la commande à `delivered`. | `sandbox.py` |
+| Paiement à la livraison | Espèces remises au livreur LocalMarket, colis par colis (`cashDue` sur chaque sous-commande). Encaissement tracé au passage du colis à `delivered` ; paiement de la commande soldé quand tout est livré. | `sandbox.py` |
 | Carte | Désactivée (prévue). | — |
 
 **Modes de fonctionnement**
 
 - `PAYMENT_MODE=sandbox` (par défaut) simule les opérateurs :
   - l'OTP valide est `123456` ;
-  - un numéro qui se termine par `0000` simule un solde insuffisant.
+  - un numéro qui se termine par `0000` simule un solde insuffisant ;
+  - Wave renvoie un `redirectUrl` vers une caisse simulée servie par l'API (`GET /api/v1/payments/sandbox/wave/{reference}`, boutons « Payer » / « Annuler »), qui redirige ensuite vers `FRONTEND_URL/orders?payment=success|error`, comme le vrai Checkout. Elle accepte aussi les webhooks au format Wave natif. `API_PUBLIC_URL` doit pointer vers l'API.
 - `PAYMENT_MODE=live` active un opérateur seulement si **tous** ses identifiants sont renseignés (voir `.env.example`). Sinon, il apparaît « indisponible » dans le front.
 
 **Webhooks**
@@ -158,6 +159,10 @@ Chaque opérateur est un adaptateur indépendant (`app/modules/payments/provider
 - Route : `POST /api/v1/payments/webhooks/{provider}`.
 - Wave utilise sa signature native. Les autres opérateurs utilisent un HMAC-SHA256 dans `X-Signature` (`PAYMENT_WEBHOOK_SECRET`).
 - Le traitement est idempotent.
+
+**Argent et reversements**
+
+La plateforme encaisse tout (Wave, Orange Money, Moov, espèces remises au livreur LocalMarket) et reverse ensuite à chaque boutique sa part, commission déduite. Une sous-commande devient reversable dès qu'elle est livrée et que son argent est encaissé, sans attendre les autres colis de la commande.
 
 **Réconciliation**
 

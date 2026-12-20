@@ -91,6 +91,17 @@ class Settings(BaseSettings):
     EXPRESS_SHIPPING_SURCHARGE: int = 1500
     FREE_SHIPPING_THRESHOLD: int = 50000
 
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def _async_driver(cls, value: object) -> object:
+        """Les hébergeurs (Render, Heroku…) fournissent `postgres://` ou `postgresql://` :
+        on force le pilote asynchrone asyncpg utilisé par l'application."""
+        if isinstance(value, str):
+            for prefix in ("postgres://", "postgresql://"):
+                if value.startswith(prefix):
+                    return "postgresql+asyncpg://" + value[len(prefix) :]
+        return value
+
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
     def _split_origins(cls, value: object) -> object:

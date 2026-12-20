@@ -65,6 +65,50 @@ def _history(order: dict) -> list[OrderStatusHistory]:
     ]
 
 
+# Images de démo : une fonction par type, partagée par le chargement et la restauration,
+# pour que les clés de stockage restent identiques à celles enregistrées en base.
+async def _avatar(images: DemoImages, u: dict) -> str:
+    return await images.url("avatar", f"user-{u['id']}", f"{u['firstName']} {u['lastName']}", tint=u["email"])
+
+
+async def _category_image(images: DemoImages, c: dict) -> str:
+    return await images.url("category", c.get("slug") or slugify(c["name"]), c["name"])
+
+
+async def _vendor_image(images: DemoImages, v: dict, kind: str) -> str:
+    return await images.url(kind, f"vendor-{v['id']}", v["shopName"], tint=v.get("category"))
+
+
+async def _product_images(images: DemoImages, p: dict) -> list[str]:
+    return [await images.url("product", f"{p['slug']}-{n}", p["name"], tint=p["category"], variant=n) for n in (1, 2)]
+
+
+async def _restore_demo_images(data: dict) -> None:
+    """Régénère les images de démo si le disque local les a perdues.
+
+    Sur un hébergement au disque éphémère (ex. offre gratuite de Render), les
+    fichiers de `media/` disparaissent à chaque redémarrage alors que la base
+    garde ses URL. Le rendu étant déterministe, on recrée les mêmes fichiers.
+    """
+    if settings.MEDIA_STORAGE != "local" or not data["categories"]:
+        return
+    first = data["categories"][0]
+    marker = Path(settings.MEDIA_ROOT) / "demo" / "category" / f"{first.get('slug') or slugify(first['name'])}.webp"
+    if marker.exists():
+        return
+    images = DemoImages()
+    for u in data["users"]:
+        await _avatar(images, u)
+    for c in data["categories"]:
+        await _category_image(images, c)
+    for v in data["vendors"]:
+        await _vendor_image(images, v, "logo")
+        await _vendor_image(images, v, "banner")
+    for p in data["products"]:
+        await _product_images(images, p)
+    print(f"Images de démo restaurées : {images.count}.")
+
+
 async def seed(reset: bool) -> None:
     global _SHIFT
     import_models()
@@ -78,6 +122,7 @@ async def seed(reset: bool) -> None:
             await session.commit()
         elif await session.scalar(select(func.count()).select_from(User)):
             print("Base déjà peuplée — rien à faire (utilisez --reset pour recharger).")
+            await _restore_demo_images(data)
             return
 
         password_hash = hash_password(DEMO_PASSWORD)
@@ -112,9 +157,7 @@ async def seed(reset: bool) -> None:
                 phone=u.get("phone", ""),
                 role=u.get("role", "customer"),
                 status=u.get("status", "active"),
-                avatar=await images.url(
-                    "avatar", f"user-{u['id']}", f"{u['firstName']} {u['lastName']}", tint=u["email"]
-                ),
+                avatar=await _avatar(images, u),
                 created_at=_dt(u["createdAt"]),
             )
             addr = u.get("address") or {}
@@ -143,7 +186,7 @@ async def seed(reset: bool) -> None:
                     slug=c.get("slug") or slugify(c["name"]),
                     description=c.get("description", ""),
                     icon=c.get("icon", ""),
-                    image=await images.url("category", c.get("slug") or slugify(c["name"]), c["name"]),
+                    image=await _category_image(images, c),
                     position=c.get("order", 0),
                     is_active=c.get("isActive", True),
                 )
@@ -161,8 +204,8 @@ async def seed(reset: bool) -> None:
                     shop_name=v["shopName"],
                     slug=slugify(v["shopName"]),
                     description=v.get("description", ""),
-                    logo=await images.url("logo", f"vendor-{v['id']}", v["shopName"], tint=v.get("category")),
-                    banner=await images.url("banner", f"vendor-{v['id']}", v["shopName"], tint=v.get("category")),
+                    logo=await _vendor_image(images, v, "logo"),
+                    banner=await _vendor_image(images, v, "banner"),
                     category=v.get("category", ""),
                     status=v.get("status", "active"),
                     verified=v.get("verified", False),
@@ -200,10 +243,7 @@ async def seed(reset: bool) -> None:
                 price=int(p["price"]),
                 compare_at_price=int(p["compareAtPrice"]) if p.get("compareAtPrice") else None,
                 unit=p.get("unit", "pièce"),
-                images=[
-                    await images.url("product", f"{p['slug']}-{n}", p["name"], tint=p["category"], variant=n)
-                    for n in (1, 2)
-                ],
+                images=await _product_images(images, p),
                 stock=p.get("stock", 0),
                 min_order=p.get("minOrder", 1),
                 max_order=p.get("maxOrder"),

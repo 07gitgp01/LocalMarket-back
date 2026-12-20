@@ -49,3 +49,30 @@ async def test_demo_images_are_stored_once_under_media():
     assert sorted(storage.files) == ["demo/avatar/user-1.webp", "demo/avatar/user-1_thumb.webp"]
     thumb = Image.open(io.BytesIO(storage.files["demo/avatar/user-1_thumb.webp"]))
     assert thumb.format == "WEBP" and thumb.size == (THUMB_SIZE, THUMB_SIZE)
+
+
+async def test_restore_demo_images_recreates_missing_files_once(tmp_path, monkeypatch):
+    """Disque éphémère (Render gratuit) : la base garde les URL, les fichiers sont recréés."""
+    from app.core.config import settings
+    from app.modules.media.storage import LocalStorage
+    from scripts import seed as seed_module
+
+    data = {
+        "users": [{"id": 1, "firstName": "Awa", "lastName": "Ouédraogo", "email": "awa@example.bf"}],
+        "categories": [{"name": "Céréales", "slug": "cereales"}],
+        "vendors": [{"id": 2, "shopName": "Ferme Kaboré", "category": "Céréales"}],
+        "products": [{"slug": "mil", "name": "Mil", "category": "Céréales"}],
+    }
+    monkeypatch.setattr(settings, "MEDIA_STORAGE", "local")
+    monkeypatch.setattr(settings, "MEDIA_ROOT", str(tmp_path))
+    monkeypatch.setattr(seed_module, "DemoImages", lambda: DemoImages(LocalStorage(str(tmp_path), "/media")))
+
+    await seed_module._restore_demo_images(data)
+    files = sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*.webp"))
+    assert "demo/category/cereales.webp" in files
+    assert "demo/product/mil-2_thumb.webp" in files
+    assert len(files) == 2 * 6  # avatar, catégorie, logo, bannière, 2 produits (+ miniatures)
+
+    (tmp_path / "demo/product/mil-1.webp").unlink()
+    await seed_module._restore_demo_images(data)  # le marqueur existe : rien à refaire
+    assert not (tmp_path / "demo/product/mil-1.webp").exists()

@@ -1,0 +1,58 @@
+# Démo LocalMarket sur Render (offre gratuite) : API FastAPI + PostgreSQL.
+# Render → New → Blueprint → choisir ce dépôt. Guide pas à pas : deploy/DEMO.md du dépôt LocalMarket-front.
+#
+# Limites de l'offre gratuite, acceptables pour une démo :
+# - l'API s'endort après 15 min sans visite ; le premier appel la réveille (~1 min) ;
+# - le disque est éphémère : les images de démo sont recréées au démarrage,
+#   mais une photo téléversée par un testeur disparaît au prochain redémarrage ;
+# - la base gratuite expire 30 jours après sa création (à recréer ou passer en payant).
+services:
+  - type: web
+    name: localmarket-api
+    runtime: docker
+    plan: free
+    region: frankfurt # la plus proche de l'Afrique de l'Ouest ; base et API dans la même région
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL # converti automatiquement en postgresql+asyncpg://
+        fromDatabase:
+          name: localmarket-db
+          property: connectionString
+      - key: ENVIRONMENT
+        value: staging
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        generateValue: true
+      - key: PAYMENT_MODE
+        value: sandbox # paiements simulés (code OTP de démo : 123456)
+      - key: SEED_DEMO_DATA
+        value: "true" # charge les comptes, boutiques et produits de démo si la base est vide
+      - key: WEB_CONCURRENCY
+        value: "1" # 512 Mo de mémoire sur l'offre gratuite
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: DB_MAX_OVERFLOW
+        value: "5"
+      - key: LOG_JSON
+        value: "true"
+      - key: PAYMENT_RECONCILE_INTERVAL_SECONDS
+        value: "0"
+      # Adresse du site Netlify (ex. https://localmarket-demo.netlify.app), demandée à la création :
+      # liens des e-mails et retour après paiement.
+      - key: FRONTEND_URL
+        sync: false
+      # Même adresse Netlify (plusieurs adresses séparées par des virgules).
+      - key: CORS_ORIGINS
+        sync: false
+      # API_PUBLIC_URL est déduite de RENDER_EXTERNAL_URL par docker-entrypoint.sh.
+
+databases:
+  - name: localmarket-db
+    plan: free
+    region: frankfurt
+    databaseName: localmarket
+    user: localmarket
+    postgresMajorVersion: "16"

@@ -15,7 +15,7 @@ router = APIRouter(prefix="/regions", tags=["regions"])
 
 @router.get("", response_model=list[RegionOut])
 async def list_regions(session: Session, is_active: bool | None = None):
-    # Liste courte (≈ 13-17 régions par pays) : pas de pagination, mise en cache 1 h.
+    # Liste courte (17 régions au Burkina Faso) : pas de pagination, mise en cache 1 h.
     return await RegionService(session).list(active_only=bool(is_active))
 
 

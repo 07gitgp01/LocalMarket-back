@@ -11,7 +11,7 @@
       "address": {
         "street": "Avenue Kwame Nkrumah",
         "city": "Ouagadougou",
-        "region": "Centre",
+        "region": "Kadiogo",
         "postalCode": "01 BP 1234"
       },
       "status": "active",
@@ -28,7 +28,7 @@
       "address": {
         "street": "Secteur 16",
         "city": "Banfora",
-        "region": "Centre-Ouest",
+        "region": "Tannounyan",
         "postalCode": "01 BP 9279"
       },
       "status": "active",
@@ -45,7 +45,7 @@
       "address": {
         "street": "Secteur 10",
         "city": "Kaya",
-        "region": "Nord",
+        "region": "Kuilsé",
         "postalCode": "01 BP 8172"
       },
       "status": "active",
@@ -62,7 +62,7 @@
       "address": {
         "street": "Secteur 20",
         "city": "Ouahigouya",
-        "region": "Hauts-Bassins",
+        "region": "Yaadga",
         "postalCode": "01 BP 5588"
       },
       "status": "active",
@@ -79,7 +79,7 @@
       "address": {
         "street": "Secteur 21",
         "city": "Koudougou",
-        "region": "Nord",
+        "region": "Nando",
         "postalCode": "01 BP 7339"
       },
       "status": "active",
@@ -97,7 +97,7 @@
       "address": {
         "street": "Secteur 23",
         "city": "Ouahigouya",
-        "region": "Hauts-Bassins",
+        "region": "Yaadga",
         "postalCode": "01 BP 3132"
       },
       "status": "active",
@@ -115,7 +115,7 @@
       "address": {
         "street": "Secteur 21",
         "city": "Koudougou",
-        "region": "Hauts-Bassins",
+        "region": "Nando",
         "postalCode": "01 BP 7765"
       },
       "status": "active",
@@ -132,7 +132,7 @@
       "address": {
         "street": "Secteur 9",
         "city": "Tenkodogo",
-        "region": "Hauts-Bassins",
+        "region": "Nakambé",
         "postalCode": "01 BP 5993"
       },
       "status": "active",
@@ -149,7 +149,7 @@
       "address": {
         "street": "Secteur 15",
         "city": "Banfora",
-        "region": "Centre",
+        "region": "Tannounyan",
         "postalCode": "01 BP 8987"
       },
       "status": "active",
@@ -166,7 +166,7 @@
       "address": {
         "street": "Secteur 1",
         "city": "Koudougou",
-        "region": "Centre",
+        "region": "Nando",
         "postalCode": "01 BP 7888"
       },
       "status": "active",
@@ -184,7 +184,7 @@
       "address": {
         "street": "Secteur 20",
         "city": "Ouagadougou",
-        "region": "Centre",
+        "region": "Kadiogo",
         "postalCode": "01 BP 4388"
       },
       "status": "active",
@@ -201,7 +201,7 @@
       "address": {
         "street": "Secteur 24",
         "city": "Gaoua",
-        "region": "Nord",
+        "region": "Djôrô",
         "postalCode": "01 BP 7603"
       },
       "status": "active",
@@ -218,7 +218,7 @@
       "address": {
         "street": "Secteur 10",
         "city": "Ouahigouya",
-        "region": "Centre-Ouest",
+        "region": "Yaadga",
         "postalCode": "01 BP 9031"
       },
       "status": "active",
@@ -235,7 +235,7 @@
       "address": {
         "street": "Secteur 2",
         "city": "Ouagadougou",
-        "region": "Centre",
+        "region": "Kadiogo",
         "postalCode": "01 BP 5241"
       },
       "status": "active",
@@ -253,7 +253,7 @@
       "address": {
         "street": "Secteur 25",
         "city": "Kaya",
-        "region": "Centre-Ouest",
+        "region": "Kuilsé",
         "postalCode": "01 BP 3222"
       },
       "status": "active",
@@ -270,7 +270,7 @@
       "address": {
         "street": "Secteur 14",
         "city": "Tenkodogo",
-        "region": "Centre-Ouest",
+        "region": "Nakambé",
         "postalCode": "01 BP 9181"
       },
       "status": "active",
@@ -287,7 +287,7 @@
       "address": {
         "street": "Secteur 6",
         "city": "Koudougou",
-        "region": "Nord",
+        "region": "Nando",
         "postalCode": "01 BP 5146"
       },
       "status": "active",
@@ -305,7 +305,7 @@
       "address": {
         "street": "Secteur 13",
         "city": "Fada N'Gourma",
-        "region": "Centre-Ouest",
+        "region": "Goulmou",
         "postalCode": "01 BP 6080"
       },
       "status": "active",
@@ -322,7 +322,7 @@
       "address": {
         "street": "Secteur 16",
         "city": "Tenkodogo",
-        "region": "Centre-Ouest",
+        "region": "Nakambé",
         "postalCode": "01 BP 7109"
       },
       "status": "active",
@@ -339,7 +339,7 @@
       "address": {
         "street": "Secteur 26",
         "city": "Bobo-Dioulasso",
-        "region": "Hauts-Bassins",
+        "region": "Guiriko",
         "postalCode": "01 BP 2710"
       },
       "status": "active",
@@ -357,7 +357,7 @@
       "address": {
         "street": "Secteur 27",
         "city": "Ouahigouya",
-        "region": "Centre",
+        "region": "Yaadga",
         "postalCode": "01 BP 9153"
       },
       "status": "active",
@@ -375,7 +375,7 @@
       "address": {
         "street": "Secteur 10",
         "city": "Kaya",
-        "region": "Centre",
+        "region": "Kuilsé",
         "postalCode": "01 BP 6420"
       },
       "status": "active",
@@ -393,7 +393,7 @@
       "address": {
         "street": "Secteur 24",
         "city": "Gaoua",
-        "region": "Nord",
+        "region": "Djôrô",
         "postalCode": "01 BP 7336"
       },
       "status": "active",
@@ -410,7 +410,7 @@
       "address": {
         "street": "Secteur 1",
         "city": "Koudougou",
-        "region": "Centre-Ouest",
+        "region": "Nando",
         "postalCode": "01 BP 9027"
       },
       "status": "active",
@@ -428,7 +428,7 @@
       "address": {
         "street": "Secteur 22",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "postalCode": "01 BP 8750"
       },
       "status": "active",
@@ -445,7 +445,7 @@
       "address": {
         "street": "Secteur 9",
         "city": "Gaoua",
-        "region": "Hauts-Bassins",
+        "region": "Djôrô",
         "postalCode": "01 BP 3155"
       },
       "status": "active",
@@ -462,7 +462,7 @@
       "address": {
         "street": "Secteur 27",
         "city": "Ouagadougou",
-        "region": "Nord",
+        "region": "Kadiogo",
         "postalCode": "01 BP 6496"
       },
       "status": "active",
@@ -479,7 +479,7 @@
       "address": {
         "street": "Secteur 25",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "postalCode": "01 BP 9760"
       },
       "status": "active",
@@ -496,7 +496,7 @@
       "address": {
         "street": "Secteur 11",
         "city": "Gaoua",
-        "region": "Centre",
+        "region": "Djôrô",
         "postalCode": "01 BP 7511"
       },
       "status": "active",
@@ -513,7 +513,7 @@
       "address": {
         "street": "Secteur 1",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "postalCode": "01 BP 8474"
       },
       "status": "active",
@@ -524,8 +524,8 @@
   "regions": [
     {
       "id": 1,
-      "name": "Centre",
-      "code": "CEN",
+      "name": "Kadiogo",
+      "code": "KAD",
       "capital": "Ouagadougou",
       "population": 2415266,
       "area": 2805,
@@ -541,14 +541,14 @@
     },
     {
       "id": 2,
-      "name": "Hauts-Bassins",
-      "code": "HBS",
+      "name": "Guiriko",
+      "code": "GUI",
       "capital": "Bobo-Dioulasso",
       "population": 1703668,
       "area": 25575,
       "provinces": [
         "Houet",
-        "Kenedougou",
+        "Kénédougou",
         "Tuy"
       ],
       "coordinates": {
@@ -560,14 +560,14 @@
     },
     {
       "id": 3,
-      "name": "Centre-Ouest",
-      "code": "COE",
+      "name": "Nando",
+      "code": "NAN",
       "capital": "Koudougou",
       "population": 1522910,
       "area": 21691,
       "provinces": [
-        "Boulkiemde",
-        "Sanguie",
+        "Boulkiemdé",
+        "Sanguié",
         "Sissili",
         "Ziro"
       ],
@@ -580,14 +580,14 @@
     },
     {
       "id": 4,
-      "name": "Nord",
-      "code": "NOR",
+      "name": "Yaadga",
+      "code": "YAA",
       "capital": "Ouahigouya",
       "population": 1385107,
       "area": 17958,
       "provinces": [
         "Loroum",
-        "Passore",
+        "Passoré",
         "Yatenga",
         "Zondoma"
       ],
@@ -600,17 +600,14 @@
     },
     {
       "id": 5,
-      "name": "Est",
-      "code": "EST",
+      "name": "Goulmou",
+      "code": "GOU",
       "capital": "Fada N'Gourma",
-      "population": 1572206,
-      "area": 46707,
+      "population": null,
+      "area": 18143,
       "provinces": [
-        "Gnagna",
         "Gourma",
-        "Komandjoari",
-        "Kompienga",
-        "Tapoa"
+        "Kompienga"
       ],
       "coordinates": {
         "lat": 12.0605,
@@ -621,8 +618,8 @@
     },
     {
       "id": 6,
-      "name": "Sud-Ouest",
-      "code": "SOE",
+      "name": "Djôrô",
+      "code": "DJO",
       "capital": "Gaoua",
       "population": 741197,
       "area": 16153,
@@ -641,14 +638,14 @@
     },
     {
       "id": 7,
-      "name": "Cascades",
-      "code": "CAS",
+      "name": "Tannounyan",
+      "code": "TAN",
       "capital": "Banfora",
       "population": 716561,
       "area": 15415,
       "provinces": [
-        "Comoe",
-        "Leraba"
+        "Comoé",
+        "Léraba"
       ],
       "coordinates": {
         "lat": 10.638,
@@ -659,15 +656,14 @@
     },
     {
       "id": 8,
-      "name": "Sahel",
-      "code": "SAH",
+      "name": "Liptako",
+      "code": "LIP",
       "capital": "Dori",
-      "population": 1446570,
-      "area": 35820,
+      "population": null,
+      "area": 23155,
       "provinces": [
         "Oudalan",
-        "Seno",
-        "Soum",
+        "Séno",
         "Yagha"
       ],
       "coordinates": {
@@ -679,15 +675,15 @@
     },
     {
       "id": 9,
-      "name": "Plateau-Central",
-      "code": "PLC",
-      "capital": "Ziniare",
+      "name": "Oubri",
+      "code": "OUB",
+      "capital": "Ziniaré",
       "population": 771606,
       "area": 8575,
       "provinces": [
+        "Bassitenga",
         "Ganzourgou",
-        "Kourweogo",
-        "Oubritenga"
+        "Kourwéogo"
       ],
       "coordinates": {
         "lat": 12.5832,
@@ -698,15 +694,15 @@
     },
     {
       "id": 10,
-      "name": "Centre-Nord",
-      "code": "CNO",
+      "name": "Kuilsé",
+      "code": "KUI",
       "capital": "Kaya",
       "population": 1599354,
       "area": 19508,
       "provinces": [
         "Bam",
         "Namentenga",
-        "Sanmatenga"
+        "Sandbondtenga"
       ],
       "coordinates": {
         "lat": 13.0888,
@@ -717,14 +713,14 @@
     },
     {
       "id": 11,
-      "name": "Centre-Est",
-      "code": "CES",
+      "name": "Nakambé",
+      "code": "NAK",
       "capital": "Tenkodogo",
       "population": 1193227,
       "area": 14442,
       "provinces": [
         "Boulgou",
-        "Koulpelogo",
+        "Koulpélogo",
         "Kouritenga"
       ],
       "coordinates": {
@@ -736,18 +732,15 @@
     },
     {
       "id": 12,
-      "name": "Boucle du Mouhoun",
-      "code": "BMO",
+      "name": "Bankui",
+      "code": "BAN",
       "capital": "Dédougou",
-      "population": 1507755,
-      "area": 34497,
+      "population": null,
+      "area": 19722,
       "provinces": [
         "Balé",
         "Banwa",
-        "Kossi",
-        "Mouhoun",
-        "Nayala",
-        "Sourou"
+        "Mouhoun"
       ],
       "coordinates": {
         "lat": 12.4625,
@@ -758,21 +751,94 @@
     },
     {
       "id": 13,
-      "name": "Centre-Sud",
-      "code": "CSU",
+      "name": "Nazinon",
+      "code": "NAZ",
       "capital": "Manga",
       "population": 849050,
       "area": 15960,
       "provinces": [
-        "Bazega",
+        "Bazèga",
         "Nahouri",
-        "Zoundweogo"
+        "Zoundwéogo"
       ],
       "coordinates": {
         "lat": 11.6655,
         "lng": -1.0677
       },
       "deliveryFee": 1500,
+      "isActive": true
+    },
+    {
+      "id": 14,
+      "name": "Sourou",
+      "code": "SOU",
+      "capital": "Tougan",
+      "population": null,
+      "area": 14611,
+      "provinces": [
+        "Kossin",
+        "Nayala",
+        "Sourou"
+      ],
+      "coordinates": {
+        "lat": 13.0725,
+        "lng": -3.0694
+      },
+      "deliveryFee": 2000,
+      "isActive": true
+    },
+    {
+      "id": 15,
+      "name": "Sirba",
+      "code": "SIR",
+      "capital": "Bogandé",
+      "population": null,
+      "area": 13513,
+      "provinces": [
+        "Gnagna",
+        "Komondjari"
+      ],
+      "coordinates": {
+        "lat": 12.9704,
+        "lng": -0.1436
+      },
+      "deliveryFee": 2500,
+      "isActive": true
+    },
+    {
+      "id": 16,
+      "name": "Tapoa",
+      "code": "TAP",
+      "capital": "Diapaga",
+      "population": null,
+      "area": 14572,
+      "provinces": [
+        "Dyamongou",
+        "Gobnangou"
+      ],
+      "coordinates": {
+        "lat": 12.0707,
+        "lng": 1.7889
+      },
+      "deliveryFee": 2500,
+      "isActive": true
+    },
+    {
+      "id": 17,
+      "name": "Soum",
+      "code": "SOM",
+      "capital": "Djibo",
+      "population": null,
+      "area": 12205,
+      "provinces": [
+        "Djelgodji",
+        "Karo-Peli"
+      ],
+      "coordinates": {
+        "lat": 14.0994,
+        "lng": -1.6254
+      },
+      "deliveryFee": 3000,
       "isActive": true
     }
   ],
@@ -889,11 +955,11 @@
       "reviewCount": 87,
       "productCount": 17,
       "verified": true,
-      "regionId": 4,
+      "regionId": 3,
       "location": {
         "street": "Secteur 21",
         "city": "Koudougou",
-        "region": "Nord",
+        "region": "Nando",
         "coordinates": {
           "lat": 12.38,
           "lng": -2.37
@@ -925,11 +991,11 @@
       "reviewCount": 246,
       "productCount": 20,
       "verified": true,
-      "regionId": 8,
+      "regionId": 4,
       "location": {
         "street": "Secteur 23",
         "city": "Ouahigouya",
-        "region": "Hauts-Bassins",
+        "region": "Yaadga",
         "coordinates": {
           "lat": 13.8938,
           "lng": -2.2685
@@ -961,11 +1027,11 @@
       "reviewCount": 241,
       "productCount": 47,
       "verified": true,
-      "regionId": 7,
+      "regionId": 3,
       "location": {
         "street": "Secteur 1",
         "city": "Koudougou",
-        "region": "Centre",
+        "region": "Nando",
         "coordinates": {
           "lat": 12.42,
           "lng": -2.32
@@ -1001,7 +1067,7 @@
       "location": {
         "street": "Secteur 2",
         "city": "Ouagadougou",
-        "region": "Centre",
+        "region": "Kadiogo",
         "coordinates": {
           "lat": 12.36,
           "lng": -1.52
@@ -1033,11 +1099,11 @@
       "reviewCount": 123,
       "productCount": 48,
       "verified": true,
-      "regionId": 7,
+      "regionId": 3,
       "location": {
         "street": "Secteur 6",
         "city": "Koudougou",
-        "region": "Nord",
+        "region": "Nando",
         "coordinates": {
           "lat": 12.05,
           "lng": 0.37
@@ -1069,11 +1135,11 @@
       "reviewCount": 175,
       "productCount": 12,
       "verified": true,
-      "regionId": 6,
+      "regionId": 2,
       "location": {
         "street": "Secteur 26",
         "city": "Bobo-Dioulasso",
-        "region": "Hauts-Bassins",
+        "region": "Guiriko",
         "coordinates": {
           "lat": 11.178,
           "lng": -4.298
@@ -1109,7 +1175,7 @@
       "location": {
         "street": "Secteur 27",
         "city": "Ouahigouya",
-        "region": "Centre",
+        "region": "Yaadga",
         "coordinates": {
           "lat": 13.8484,
           "lng": -1.0559
@@ -1141,11 +1207,11 @@
       "reviewCount": 209,
       "productCount": 38,
       "verified": true,
-      "regionId": 3,
+      "regionId": 10,
       "location": {
         "street": "Secteur 10",
         "city": "Kaya",
-        "region": "Centre",
+        "region": "Kuilsé",
         "coordinates": {
           "lat": 13.09,
           "lng": -1.09
@@ -1177,11 +1243,11 @@
       "reviewCount": 223,
       "productCount": 36,
       "verified": true,
-      "regionId": 1,
+      "regionId": 3,
       "location": {
         "street": "Secteur 1",
         "city": "Koudougou",
-        "region": "Centre-Ouest",
+        "region": "Nando",
         "coordinates": {
           "lat": 12.365,
           "lng": -2.362
@@ -1213,11 +1279,11 @@
       "reviewCount": 111,
       "productCount": 32,
       "verified": true,
-      "regionId": 10,
+      "regionId": 12,
       "location": {
         "street": "Secteur 1",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "coordinates": {
           "lat": 12.46,
           "lng": -3.47
@@ -4763,7 +4829,7 @@
         "phone": "+226 69 74 81 87",
         "street": "Secteur 24",
         "city": "Gaoua",
-        "region": "Nord",
+        "region": "Djôrô",
         "postalCode": "01 BP 7336"
       },
       "createdAt": "2026-01-09T13:53:41.863992",
@@ -4822,7 +4888,7 @@
         "phone": "+226 68 80 50 17",
         "street": "Secteur 20",
         "city": "Ouahigouya",
-        "region": "Hauts-Bassins",
+        "region": "Yaadga",
         "postalCode": "01 BP 5588"
       },
       "createdAt": "2026-01-07T13:53:41.864994",
@@ -4881,7 +4947,7 @@
         "phone": "+226 62 72 59 71",
         "street": "Secteur 16",
         "city": "Banfora",
-        "region": "Centre-Ouest",
+        "region": "Tannounyan",
         "postalCode": "01 BP 9279"
       },
       "createdAt": "2025-12-15T13:53:41.865991",
@@ -4916,7 +4982,7 @@
         "phone": "+226 76 64 68 93",
         "street": "Secteur 11",
         "city": "Gaoua",
-        "region": "Centre",
+        "region": "Djôrô",
         "postalCode": "01 BP 7511"
       },
       "createdAt": "2026-01-31T13:53:41.866991",
@@ -4959,7 +5025,7 @@
         "phone": "+226 76 22 64 12",
         "street": "Secteur 16",
         "city": "Tenkodogo",
-        "region": "Centre-Ouest",
+        "region": "Nakambé",
         "postalCode": "01 BP 7109"
       },
       "createdAt": "2026-01-08T13:53:41.867989",
@@ -5002,7 +5068,7 @@
         "phone": "+226 76 64 68 93",
         "street": "Secteur 11",
         "city": "Gaoua",
-        "region": "Centre",
+        "region": "Djôrô",
         "postalCode": "01 BP 7511"
       },
       "createdAt": "2025-11-05T13:53:41.867989",
@@ -5037,7 +5103,7 @@
         "phone": "+226 68 80 50 17",
         "street": "Secteur 20",
         "city": "Ouahigouya",
-        "region": "Hauts-Bassins",
+        "region": "Yaadga",
         "postalCode": "01 BP 5588"
       },
       "createdAt": "2025-11-18T13:53:41.867989",
@@ -5072,7 +5138,7 @@
         "phone": "+226 68 80 50 17",
         "street": "Secteur 20",
         "city": "Ouahigouya",
-        "region": "Hauts-Bassins",
+        "region": "Yaadga",
         "postalCode": "01 BP 5588"
       },
       "createdAt": "2025-12-15T13:53:41.867989",
@@ -5115,7 +5181,7 @@
         "phone": "+226 69 10 73 90",
         "street": "Secteur 9",
         "city": "Tenkodogo",
-        "region": "Hauts-Bassins",
+        "region": "Nakambé",
         "postalCode": "01 BP 5993"
       },
       "createdAt": "2025-11-07T13:53:41.868988",
@@ -5173,7 +5239,7 @@
         "phone": "+226 66 81 46 42",
         "street": "Secteur 14",
         "city": "Tenkodogo",
-        "region": "Centre-Ouest",
+        "region": "Nakambé",
         "postalCode": "01 BP 9181"
       },
       "createdAt": "2026-01-14T13:53:41.868988",
@@ -5216,7 +5282,7 @@
         "phone": "+226 66 81 46 42",
         "street": "Secteur 14",
         "city": "Tenkodogo",
-        "region": "Centre-Ouest",
+        "region": "Nakambé",
         "postalCode": "01 BP 9181"
       },
       "createdAt": "2026-01-19T13:53:41.868988",
@@ -5283,7 +5349,7 @@
         "phone": "+226 72 62 40 80",
         "street": "Secteur 25",
         "city": "Kaya",
-        "region": "Centre-Ouest",
+        "region": "Kuilsé",
         "postalCode": "01 BP 3222"
       },
       "createdAt": "2025-12-16T13:53:41.868988",
@@ -5342,7 +5408,7 @@
         "phone": "+226 78 59 16 97",
         "street": "Secteur 15",
         "city": "Banfora",
-        "region": "Centre",
+        "region": "Tannounyan",
         "postalCode": "01 BP 8987"
       },
       "createdAt": "2025-10-20T13:53:41.868988",
@@ -5393,7 +5459,7 @@
         "phone": "+226 76 22 64 12",
         "street": "Secteur 16",
         "city": "Tenkodogo",
-        "region": "Centre-Ouest",
+        "region": "Nakambé",
         "postalCode": "01 BP 7109"
       },
       "createdAt": "2025-10-15T13:53:41.868988",
@@ -5436,7 +5502,7 @@
         "phone": "+226 61 63 66 38",
         "street": "Secteur 24",
         "city": "Gaoua",
-        "region": "Nord",
+        "region": "Djôrô",
         "postalCode": "01 BP 7603"
       },
       "createdAt": "2026-01-09T13:53:41.868988",
@@ -5494,7 +5560,7 @@
         "phone": "+226 76 64 68 93",
         "street": "Secteur 11",
         "city": "Gaoua",
-        "region": "Centre",
+        "region": "Djôrô",
         "postalCode": "01 BP 7511"
       },
       "createdAt": "2026-01-31T13:53:41.868988",
@@ -5545,7 +5611,7 @@
         "phone": "+226 78 59 16 97",
         "street": "Secteur 15",
         "city": "Banfora",
-        "region": "Centre",
+        "region": "Tannounyan",
         "postalCode": "01 BP 8987"
       },
       "createdAt": "2025-11-29T13:53:41.868988",
@@ -5604,7 +5670,7 @@
         "phone": "+226 72 62 40 80",
         "street": "Secteur 25",
         "city": "Kaya",
-        "region": "Centre-Ouest",
+        "region": "Kuilsé",
         "postalCode": "01 BP 3222"
       },
       "createdAt": "2025-12-17T13:53:41.868988",
@@ -5639,7 +5705,7 @@
         "phone": "+226 61 63 66 38",
         "street": "Secteur 24",
         "city": "Gaoua",
-        "region": "Nord",
+        "region": "Djôrô",
         "postalCode": "01 BP 7603"
       },
       "createdAt": "2025-12-16T13:53:41.869997",
@@ -5698,7 +5764,7 @@
         "phone": "+226 65 50 28 40",
         "street": "Secteur 25",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "postalCode": "01 BP 9760"
       },
       "createdAt": "2025-11-01T13:53:41.869997",
@@ -5741,7 +5807,7 @@
         "phone": "+226 77 84 25 90",
         "street": "Secteur 10",
         "city": "Ouahigouya",
-        "region": "Centre-Ouest",
+        "region": "Yaadga",
         "postalCode": "01 BP 9031"
       },
       "createdAt": "2025-10-19T13:53:41.869997",
@@ -5776,7 +5842,7 @@
         "phone": "+226 65 50 28 40",
         "street": "Secteur 25",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "postalCode": "01 BP 9760"
       },
       "createdAt": "2025-12-12T13:53:41.869997",
@@ -5842,7 +5908,7 @@
         "phone": "+226 65 50 28 40",
         "street": "Secteur 25",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "postalCode": "01 BP 9760"
       },
       "createdAt": "2025-10-27T13:53:41.869997",
@@ -5893,7 +5959,7 @@
         "phone": "+226 76 22 64 12",
         "street": "Secteur 16",
         "city": "Tenkodogo",
-        "region": "Centre-Ouest",
+        "region": "Nakambé",
         "postalCode": "01 BP 7109"
       },
       "createdAt": "2026-01-11T13:53:41.869997",
@@ -5936,7 +6002,7 @@
         "phone": "+226 76 64 68 93",
         "street": "Secteur 11",
         "city": "Gaoua",
-        "region": "Centre",
+        "region": "Djôrô",
         "postalCode": "01 BP 7511"
       },
       "createdAt": "2025-11-27T13:53:41.869997",
@@ -6003,7 +6069,7 @@
         "phone": "+226 70 93 18 21",
         "street": "Secteur 22",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "postalCode": "01 BP 8750"
       },
       "createdAt": "2025-11-05T13:53:41.869997",
@@ -6046,7 +6112,7 @@
         "phone": "+226 69 10 73 90",
         "street": "Secteur 9",
         "city": "Tenkodogo",
-        "region": "Hauts-Bassins",
+        "region": "Nakambé",
         "postalCode": "01 BP 5993"
       },
       "createdAt": "2025-12-17T13:53:41.869997",
@@ -6097,7 +6163,7 @@
         "phone": "+226 70 93 18 21",
         "street": "Secteur 22",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "postalCode": "01 BP 8750"
       },
       "createdAt": "2025-12-09T13:53:41.869997",
@@ -6132,7 +6198,7 @@
         "phone": "+226 78 59 16 97",
         "street": "Secteur 15",
         "city": "Banfora",
-        "region": "Centre",
+        "region": "Tannounyan",
         "postalCode": "01 BP 8987"
       },
       "createdAt": "2026-01-07T13:53:41.869997",
@@ -6174,7 +6240,7 @@
         "phone": "+226 78 59 16 97",
         "street": "Secteur 15",
         "city": "Banfora",
-        "region": "Centre",
+        "region": "Tannounyan",
         "postalCode": "01 BP 8987"
       },
       "createdAt": "2025-12-14T13:53:41.869997",
@@ -6209,7 +6275,7 @@
         "phone": "+226 62 72 59 71",
         "street": "Secteur 16",
         "city": "Banfora",
-        "region": "Centre-Ouest",
+        "region": "Tannounyan",
         "postalCode": "01 BP 9279"
       },
       "createdAt": "2026-01-12T13:53:41.869997",
@@ -6267,7 +6333,7 @@
         "phone": "+226 68 80 50 17",
         "street": "Secteur 20",
         "city": "Ouahigouya",
-        "region": "Hauts-Bassins",
+        "region": "Yaadga",
         "postalCode": "01 BP 5588"
       },
       "createdAt": "2025-12-13T13:53:41.870995",
@@ -6325,7 +6391,7 @@
         "phone": "+226 68 80 50 17",
         "street": "Secteur 20",
         "city": "Ouahigouya",
-        "region": "Hauts-Bassins",
+        "region": "Yaadga",
         "postalCode": "01 BP 5588"
       },
       "createdAt": "2025-10-31T13:53:41.870995",
@@ -6367,7 +6433,7 @@
         "phone": "+226 69 10 73 90",
         "street": "Secteur 9",
         "city": "Tenkodogo",
-        "region": "Hauts-Bassins",
+        "region": "Nakambé",
         "postalCode": "01 BP 5993"
       },
       "createdAt": "2026-01-28T13:53:41.870995",
@@ -6434,7 +6500,7 @@
         "phone": "+226 77 84 25 90",
         "street": "Secteur 10",
         "city": "Ouahigouya",
-        "region": "Centre-Ouest",
+        "region": "Yaadga",
         "postalCode": "01 BP 9031"
       },
       "createdAt": "2025-10-23T13:53:41.870995",
@@ -6501,7 +6567,7 @@
         "phone": "+226 78 95 35 33",
         "street": "Secteur 10",
         "city": "Kaya",
-        "region": "Nord",
+        "region": "Kuilsé",
         "postalCode": "01 BP 8172"
       },
       "createdAt": "2026-01-14T13:53:41.870995",
@@ -6568,7 +6634,7 @@
         "phone": "+226 73 34 66 62",
         "street": "Secteur 27",
         "city": "Ouagadougou",
-        "region": "Nord",
+        "region": "Kadiogo",
         "postalCode": "01 BP 6496"
       },
       "createdAt": "2025-11-13T13:53:41.870995",
@@ -6634,7 +6700,7 @@
         "phone": "+226 78 66 29 85",
         "street": "Secteur 20",
         "city": "Ouagadougou",
-        "region": "Centre",
+        "region": "Kadiogo",
         "postalCode": "01 BP 4388"
       },
       "createdAt": "2026-01-14T13:53:41.870995",
@@ -6677,7 +6743,7 @@
         "phone": "+226 62 72 59 71",
         "street": "Secteur 16",
         "city": "Banfora",
-        "region": "Centre-Ouest",
+        "region": "Tannounyan",
         "postalCode": "01 BP 9279"
       },
       "createdAt": "2025-11-25T13:53:41.870995",
@@ -6728,7 +6794,7 @@
         "phone": "+226 78 95 99 27",
         "street": "Secteur 9",
         "city": "Gaoua",
-        "region": "Hauts-Bassins",
+        "region": "Djôrô",
         "postalCode": "01 BP 3155"
       },
       "createdAt": "2025-10-21T13:53:41.870995",
@@ -6787,7 +6853,7 @@
         "phone": "+226 65 50 28 40",
         "street": "Secteur 25",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "postalCode": "01 BP 9760"
       },
       "createdAt": "2025-12-30T13:53:41.870995",
@@ -6830,7 +6896,7 @@
         "phone": "+226 78 59 16 97",
         "street": "Secteur 15",
         "city": "Banfora",
-        "region": "Centre",
+        "region": "Tannounyan",
         "postalCode": "01 BP 8987"
       },
       "createdAt": "2026-02-11T13:53:41.870995",
@@ -6889,7 +6955,7 @@
         "phone": "+226 73 34 66 62",
         "street": "Secteur 27",
         "city": "Ouagadougou",
-        "region": "Nord",
+        "region": "Kadiogo",
         "postalCode": "01 BP 6496"
       },
       "createdAt": "2025-10-24T13:53:41.870995",
@@ -6931,7 +6997,7 @@
         "phone": "+226 73 39 67 47",
         "street": "Secteur 21",
         "city": "Koudougou",
-        "region": "Hauts-Bassins",
+        "region": "Nando",
         "postalCode": "01 BP 7765"
       },
       "createdAt": "2025-12-14T13:53:41.870995",
@@ -6982,7 +7048,7 @@
         "phone": "+226 73 39 67 47",
         "street": "Secteur 21",
         "city": "Koudougou",
-        "region": "Hauts-Bassins",
+        "region": "Nando",
         "postalCode": "01 BP 7765"
       },
       "createdAt": "2025-12-12T13:53:41.871994",
@@ -7040,7 +7106,7 @@
         "phone": "+226 62 72 59 71",
         "street": "Secteur 16",
         "city": "Banfora",
-        "region": "Centre-Ouest",
+        "region": "Tannounyan",
         "postalCode": "01 BP 9279"
       },
       "createdAt": "2025-11-03T13:53:41.872217",
@@ -7090,7 +7156,7 @@
         "phone": "+226 68 80 50 17",
         "street": "Secteur 20",
         "city": "Ouahigouya",
-        "region": "Hauts-Bassins",
+        "region": "Yaadga",
         "postalCode": "01 BP 5588"
       },
       "createdAt": "2025-12-10T13:53:41.872217",
@@ -7149,7 +7215,7 @@
         "phone": "+226 77 84 25 90",
         "street": "Secteur 10",
         "city": "Ouahigouya",
-        "region": "Centre-Ouest",
+        "region": "Yaadga",
         "postalCode": "01 BP 9031"
       },
       "createdAt": "2026-01-27T13:53:41.872217",
@@ -7200,7 +7266,7 @@
         "phone": "+226 78 95 35 33",
         "street": "Secteur 10",
         "city": "Kaya",
-        "region": "Nord",
+        "region": "Kuilsé",
         "postalCode": "01 BP 8172"
       },
       "createdAt": "2025-11-09T13:53:41.872217",
@@ -7267,7 +7333,7 @@
         "phone": "+226 78 95 35 33",
         "street": "Secteur 10",
         "city": "Kaya",
-        "region": "Nord",
+        "region": "Kuilsé",
         "postalCode": "01 BP 8172"
       },
       "createdAt": "2025-10-30T13:53:41.872217",
@@ -7326,7 +7392,7 @@
         "phone": "+226 78 95 35 33",
         "street": "Secteur 10",
         "city": "Kaya",
-        "region": "Nord",
+        "region": "Kuilsé",
         "postalCode": "01 BP 8172"
       },
       "createdAt": "2025-12-20T13:53:41.872217",
@@ -7393,7 +7459,7 @@
         "phone": "+226 61 63 66 38",
         "street": "Secteur 24",
         "city": "Gaoua",
-        "region": "Nord",
+        "region": "Djôrô",
         "postalCode": "01 BP 7603"
       },
       "createdAt": "2026-01-03T13:53:41.872217",
@@ -7428,7 +7494,7 @@
         "phone": "+226 70 93 18 21",
         "street": "Secteur 22",
         "city": "Dedougou",
-        "region": "Nord",
+        "region": "Bankui",
         "postalCode": "01 BP 8750"
       },
       "createdAt": "2025-12-29T13:53:41.872217",
@@ -7463,7 +7529,7 @@
         "phone": "+226 78 95 99 27",
         "street": "Secteur 9",
         "city": "Gaoua",
-        "region": "Hauts-Bassins",
+        "region": "Djôrô",
         "postalCode": "01 BP 3155"
       },
       "createdAt": "2025-12-15T13:53:41.872994",
@@ -7498,7 +7564,7 @@
         "phone": "+226 77 84 25 90",
         "street": "Secteur 10",
         "city": "Ouahigouya",
-        "region": "Centre-Ouest",
+        "region": "Yaadga",
         "postalCode": "01 BP 9031"
       },
       "createdAt": "2025-10-29T13:53:41.872994",
@@ -7565,7 +7631,7 @@
         "phone": "+226 76 64 68 93",
         "street": "Secteur 11",
         "city": "Gaoua",
-        "region": "Centre",
+        "region": "Djôrô",
         "postalCode": "01 BP 7511"
       },
       "createdAt": "2026-01-12T13:53:41.872994",
@@ -7615,7 +7681,7 @@
         "phone": "+226 61 63 66 38",
         "street": "Secteur 24",
         "city": "Gaoua",
-        "region": "Nord",
+        "region": "Djôrô",
         "postalCode": "01 BP 7603"
       },
       "createdAt": "2025-12-08T13:53:41.872994",
@@ -7674,7 +7740,7 @@
         "phone": "+226 76 22 64 12",
         "street": "Secteur 16",
         "city": "Tenkodogo",
-        "region": "Centre-Ouest",
+        "region": "Nakambé",
         "postalCode": "01 BP 7109"
       },
       "createdAt": "2025-10-25T13:53:41.872994",
@@ -7717,7 +7783,7 @@
         "phone": "+226 62 72 59 71",
         "street": "Secteur 16",
         "city": "Banfora",
-        "region": "Centre-Ouest",
+        "region": "Tannounyan",
         "postalCode": "01 BP 9279"
       },
       "createdAt": "2025-10-24T13:53:41.872994",
@@ -7752,7 +7818,7 @@
         "phone": "+226 69 74 81 87",
         "street": "Secteur 24",
         "city": "Gaoua",
-        "region": "Nord",
+        "region": "Djôrô",
         "postalCode": "01 BP 7336"
       },
       "createdAt": "2025-11-20T13:53:41.872994",
@@ -7911,7 +7977,7 @@
       "shippingAddress": {
         "street": "ddsdd",
         "city": "Ouagadougou",
-        "region": "Centre",
+        "region": "Kadiogo",
         "postalCode": "00000",
         "country": "Burkina Faso"
       },
@@ -7942,7 +8008,7 @@
       "shippingAddress": {
         "street": "bb",
         "city": "Kaya",
-        "region": "Centre",
+        "region": "Kuilsé",
         "postalCode": "00000",
         "country": "Burkina Faso"
       },
@@ -7981,7 +8047,7 @@
       "shippingAddress": {
         "street": "eeeeeeeeeee",
         "city": "Ouagadougou",
-        "region": "Centre",
+        "region": "Kadiogo",
         "postalCode": "00000",
         "country": "Burkina Faso"
       },
@@ -8012,7 +8078,7 @@
       "shippingAddress": {
         "street": "zzz",
         "city": "Ouagadougou",
-        "region": "Centre",
+        "region": "Kadiogo",
         "postalCode": "00000",
         "country": "Burkina Faso"
       },

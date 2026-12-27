@@ -37,6 +37,17 @@ def test_cors_origins_accept_comma_separated_env(monkeypatch):
     assert Settings().CORS_ORIGINS == ["http://c.bf"]
 
 
+def test_database_url_from_host_uses_asyncpg(monkeypatch):
+    """Render fournit `postgresql://…` (ou `postgres://…`) : le pilote asyncpg est imposé."""
+    from app.core.config import Settings
+
+    for given in ("postgresql://u:p@db:5432/lm", "postgres://u:p@db:5432/lm"):
+        monkeypatch.setenv("DATABASE_URL", given)
+        assert Settings().DATABASE_URL == "postgresql+asyncpg://u:p@db:5432/lm"
+    monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@db/lm")
+    assert Settings().DATABASE_URL == "postgresql+asyncpg://u:p@db/lm"
+
+
 async def test_metrics_endpoint_counts_requests_by_route(client):
     await client.get("/products/123456")
     from httpx import ASGITransport, AsyncClient

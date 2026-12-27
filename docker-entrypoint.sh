@@ -2,6 +2,11 @@
 # Démarrage du conteneur API : migrations, données de démo (optionnel), serveur.
 set -e
 
+# Sur Render, l'URL publique du service est fournie automatiquement (caisse Wave simulée).
+if [ -z "${API_PUBLIC_URL:-}" ] && [ -n "${RENDER_EXTERNAL_URL:-}" ]; then
+  export API_PUBLIC_URL="$RENDER_EXTERNAL_URL"
+fi
+
 echo "→ Migrations Alembic"
 alembic upgrade head
 

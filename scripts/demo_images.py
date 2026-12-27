@@ -87,6 +87,8 @@ def draw_image(kind: str, label: str, tint: str, variant: int = 0) -> Image.Imag
         cx, cy, r = digest[i] * width // 255, digest[i + 1] * height // 255, 20 + digest[i + 2] % (height // 3)
         draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(255, 255, 255), width=max(2, height // 150))
 
+    if kind == "category":  # le front affiche déjà le nom de la catégorie sur l'image
+        return image
     if kind in ("avatar", "logo"):
         text, font_size = initials(label), height // 2 - 10
     elif kind == "banner":
